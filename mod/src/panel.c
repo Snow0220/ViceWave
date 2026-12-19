@@ -67,6 +67,7 @@ void panel_render(HDC context, HFONT normal, HFONT strong, const EditorView *vie
     fill(context, (Box){15, 67, PANEL_WIDTH - 30, 1}, line, 0);
     fill(context, (Box){15, 138, PANEL_WIDTH - 30, 1}, line, 0);
     for (int index = 0; index < CONTROL_COUNT; ++index) {
+        if (index==CARD_BG)continue;
         if (index >= COLOR_FIRST && index <= OPACITY)
             continue;
         Box box = controls[index];
@@ -149,7 +150,12 @@ void panel_render(HDC context, HFONT normal, HFONT strong, const EditorView *vie
     text(context, (Box){6, 155, 194, 42}, view->failed ? L"保存失败" : buffer, view->failed ? accent : muted);
     text(context, controls[RESET], L"重置本频道", ink);
     text(context, controls[CANCEL], L"取消", ink);
-    if (view->group != SONG)
+    if(view->group==DISPATCHES && !view->police_radio){
+        swprintf(buffer,32,L"卡片背景 %d%%",view->card_bg);
+        text(context,(Box){200,150,124,26},buffer,muted);
+        fill(context,(Box){200,181,124,5},line,2);
+        fill(context,(Box){200,181,124*view->card_bg/100.0f,5},accent,2);
+    }else if (view->group != SONG)
         text(context, (Box){206, 155, 134, 42}, L"方向键移动", muted);
     RestoreDC(context, saved);
 }

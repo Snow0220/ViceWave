@@ -44,7 +44,7 @@ static bool pointer_ready, pointer_hidden;
 static LONG pointer_x, pointer_y;
 static volatile LONG hook_dx, hook_dy;
 static POINT hook_last, hook_center;
-static bool hook_has;
+static volatile LONG hook_active, hook_ready;
 
 static void log_message(const char *format, ...);
 
@@ -54,17 +54,16 @@ static LRESULT CALLBACK hook_proc(int code, WPARAM message, LPARAM extra)
 {
     if (code == HC_ACTION && message == WM_MOUSEMOVE) {
         const MSLLHOOKSTRUCT *move = (const MSLLHOOKSTRUCT *)extra;
-        if (hook_has) {
+        if (InterlockedCompareExchange(&hook_active,0,0)) {
             LONG dx = move->pt.x - hook_last.x, dy = move->pt.y - hook_last.y;
             LONG centre_x = move->pt.x - hook_center.x, centre_y = move->pt.y - hook_center.y;
-            bool at_centre = centre_x > -3 && centre_x < 3 && centre_y > -3 && centre_y < 3;
-            if (!at_centre && dx > -200 && dx < 200 && dy > -200 && dy < 200 && (dx || dy)) {
+            bool at_centre = !centre_x && !centre_y;
+            if (!at_centre && (dx || dy)) {
                 InterlockedExchangeAdd(&hook_dx, dx);
                 InterlockedExchangeAdd(&hook_dy, dy);
             }
+            hook_last = move->pt;
         }
-        hook_last = move->pt;
-        hook_has = true;
     }
     return CallNextHookEx(NULL, code, message, extra);
 }
@@ -75,6 +74,7 @@ static DWORD WINAPI hook_pump(void *param)
     HHOOK hook = SetWindowsHookExW(WH_MOUSE_LL, hook_proc, GetModuleHandleW(NULL), 0);
     if (!hook)
         log_message("[ViceWave] mouse hook unavailable (%lu)", (unsigned long)GetLastError());
+    if(hook) InterlockedExchange(&hook_ready,1);
     MSG message;
     while (GetMessageW(&message, NULL, 0, 0) > 0) {
         TranslateMessage(&message);
@@ -332,6 +332,7 @@ static void finish_edit(int command)
         layout = editor.draft;
         visible = true;
     }
+    InterlockedExchange(&hook_active,0);
     editor.view.open = false;
     pointer_ready = false;
     if (pointer_hidden) {
@@ -508,12 +509,18 @@ static void input(const Frame *live)
             POINT snap = {client.right / 2, client.bottom / 2};
             if (ClientToScreen(window, &snap)) {
                 hook_center = snap;
-                hook_last = snap;
-                hook_has = true;
+                hook_last = point;
+                ClientToScreen(window,&hook_last);
+                InterlockedExchange(&hook_active,1);
             }
             InterlockedExchange(&hook_dx, 0);
             InterlockedExchange(&hook_dy, 0);
             pointer_ready = true;
+        }
+        bool relative=InterlockedCompareExchange(&hook_ready,0,0)!=0;
+        if(!relative){
+            move_x=point.x-pointer_x;
+            move_y=point.y-pointer_y;
         }
         if (move_x || move_y) {
             editor.view.cursor = true;
@@ -534,6 +541,15 @@ static void input(const Frame *live)
                 pointer_y = client.bottom - 1;
         }
         ClipCursor(NULL);
+        // At the physical edge further motion may stop even with room in the HUD.
+        // Reset only the hidden OS pointer and keep the editor pointer in place.
+        if(relative && pointer_hidden && GetForegroundWindow()==window &&
+           (point.x<=1 || point.y<=1 || point.x>=client.right-2 || point.y>=client.bottom-2)){
+            POINT center={client.right/2,client.bottom/2};
+            if(ClientToScreen(window,&center) && center.x==hook_center.x && center.y==hook_center.y)
+                SetCursorPos(center.x,center.y);
+        }
+        if(pointer_hidden)editor.view.cursor=true;
         finish_edit(editor_pointer(&editor, &geometry, (int)((float)pointer_x * geometry.width / client.right),
             (int)((float)pointer_y * geometry.height / client.bottom), (GetAsyncKeyState(VK_LBUTTON) & 0x8000) != 0));
     }

@@ -1,10 +1,10 @@
-# 构建 ViceWave V1.0
+# 构建 ViceWave V2.0
 
 原生插件采用 Zig C/C++ 工具链，目标为 Windows x64。在 mod 目录运行以下 Bash 命令。
 
 ```bash
 zig cc -target x86_64-windows-gnu -std=c++17 -fno-exceptions -fno-rtti -mcpu=baseline -O2 -c src/police_dw.cpp -o dw.obj
-zig cc -target x86_64-windows-gnu -mcpu=baseline -O2 -s -shared -std=c17 -DVSN_VERSION='"1.0.0"' -Ithird_party/vise -Isrc src/*.c dw.obj -lcabinet -lgdi32 -luser32 -o ViceWave.asi
+zig cc -target x86_64-windows-gnu -mcpu=baseline -O2 -s -shared -std=c17 -DVSN_VERSION='"2.0.0"' -Ithird_party/vise -Isrc src/*.c dw.obj -lcabinet -lgdi32 -luser32 -o ViceWave.asi
 ```
 
 ## Windows 安装器

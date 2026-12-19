@@ -188,7 +188,7 @@ def main():
     parent=api(kernel,"OpenProcess",H,D,B,D)(0x100000,False,pid)
     mapping=api(kernel,"OpenFileMappingW",H,D,B,W.LPCWSTR)(6,False,name)
     if not parent or not mapping: raise C.WinError(C.get_last_error())
-    base=api(kernel,"MapViewOfFile",H,H,D,D,D,C.c_size_t)(mapping,6,0,0,38260)
+    base=api(kernel,"MapViewOfFile",H,H,D,D,D,C.c_size_t)(mapping,6,0,0,38272)
     if not base: raise C.WinError(C.get_last_error())
     fields=(C.c_uint32*21).from_address(base)
     wait=api(kernel,"WaitForSingleObject",D,H,D)
@@ -247,7 +247,7 @@ def main():
             clear();app.quit();return
         seq=fields[0]
         if seq&1: return
-        data=C.string_at(base,38260)
+        data=C.string_at(base,38272)
         if seq!=fields[0]:return
         v=struct.unpack_from("<21I",data)
         target=v[5]+(v[6]<<32)
@@ -263,6 +263,10 @@ def main():
             police_key=None;previous_box=None
             root.setProperty("policeData",{})
             key=None;route=nxt; ready=frames+1;fields[3]=0
+        bg,ink,voice=struct.unpack_from("<3I",data,38260)
+        if root.property("voiceInk")!=voice:root.setProperty("voiceInk",voice)
+        if root.property("cardInk")!=ink:root.setProperty("cardInk",ink)
+        if root.property("cardBg")!=bg:root.setProperty("cardBg",bg)
         bind=struct.unpack_from("<4I",data,38244)
         if bind!=last_bind:
             root.setProperty("shortcuts",list(bind))

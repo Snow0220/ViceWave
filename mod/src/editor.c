@@ -7,7 +7,7 @@
 #include "hotkeys.h"
 
 const uint32_t palette[] = {0xffffff, 0xffd580, 0xff91bc, 0xd9b1ff, 0x9bbeff, 0x73f2d0};
-const Layout defaults = {.binds={112,113},.radio_x=2,.radio_y=58,.radio_size=27,.channels = {
+const Layout defaults = {.card_bg=60,.binds={112,113},.radio_x=2,.radio_y=58,.radio_size=27,.radio_color=0xffffff,.channels = {
     {50, 95, 27, 100, BILINGUAL, 1, 0xffffff},
     {6, 15, 27, 100, BILINGUAL, 1, 0xffffff},
     {52, 4, 28, 100, BILINGUAL, 1, 0xffffff},
@@ -24,6 +24,7 @@ const Box controls[] = {
     [LANGUAGE] = {194, 81, 66, 44},
     {268, 81, 34, 44}, {302, 81, 34, 44}, {336, 81, 34, 44},
     {370, 81, 34, 44}, {404, 81, 34, 44}, {438, 81, 34, 44},
+    [CARD_BG]={200,157,124,39},
     [OPACITY] = {548, 81, 90, 44},
     [RESET] = {342, 155, 128, 42},
     [CANCEL] = {500, 155, 92, 42}, [SAVE] = {600, 155, 98, 42},
@@ -46,6 +47,7 @@ static int read_int(const wchar_t *path, const wchar_t *section, const wchar_t *
 void layout_read(Layout *layout, const wchar_t *path)
 {
     *layout = defaults;
+    layout->card_bg=read_int(path,L"Dispatch",L"BackgroundOpacity",60,0,100);
     layout->radio_x=read_int(path,L"PoliceRadio",L"X",defaults.radio_x,0,100);
     layout->radio_y=read_int(path,L"PoliceRadio",L"Y",defaults.radio_y,0,100);
     for (int group = 0; group < GROUP_COUNT; ++group) {
@@ -69,6 +71,7 @@ void layout_read(Layout *layout, const wchar_t *path)
     }
     if(!layout->binds[0]||!layout->binds[1]||layout->binds[0]==layout->binds[1])
         memcpy(layout->binds,defaults.binds,sizeof defaults.binds);
+    wchar_t voice[16]; if(GetPrivateProfileStringW(L"PoliceRadio",L"Color",L"",voice,16,path)==6 && wcsspn(voice,L"0123456789abcdefABCDEF")==6)layout->radio_color=(uint32_t)wcstoul(voice,NULL,16);
     layout->radio_size=read_int(path,L"PoliceRadio",L"Size",layout->channels[DISPATCHES].size,14,48);
 }
 
@@ -97,8 +100,11 @@ bool layout_save(const Layout *layout, const wchar_t *path)
     wchar_t pos[16];
     swprintf(pos,16,L"%d",layout->radio_x);
     bool ok=WritePrivateProfileStringW(L"PoliceRadio",L"X",pos,stage)!=0;
+    swprintf(pos,16,L"%d",layout->card_bg);
+    ok=ok && WritePrivateProfileStringW(L"Dispatch",L"BackgroundOpacity",pos,stage);
     swprintf(pos,16,L"%d",layout->radio_size);
     ok=ok && WritePrivateProfileStringW(L"PoliceRadio",L"Size",pos,stage);
+    swprintf(pos,16,L"%06X",(unsigned)layout->radio_color); ok=ok && WritePrivateProfileStringW(L"PoliceRadio",L"Color",pos,stage);
     swprintf(pos,16,L"%d",layout->radio_y);
     wchar_t keybuf[32];
     for(int i=0;i<2;i++){
@@ -201,7 +207,7 @@ static int choose(Editor *editor, int button)
         view->group = button - TAB_DIALOGUE;
     }
     else if (button >= COLOR_FIRST && button <= COLOR_LAST)
-        style->color = palette[button - COLOR_FIRST];
+        *(view->group==DISPATCHES && view->police_radio ? &editor->draft.radio_color : &style->color) = palette[button - COLOR_FIRST];
     switch (button) {
     case UNDO:
         if (editor->index > 0)
@@ -221,7 +227,9 @@ static int choose(Editor *editor, int button)
             style->horizontal = button == LYRICS_LEFT ? 0 : 100;
         break;
     case RESET:
+        if(view->group==DISPATCHES && !view->police_radio)editor->draft.card_bg=defaults.card_bg;
         if(view->group==DISPATCHES && view->police_radio) {
+            editor->draft.radio_color=defaults.radio_color;
             editor->draft.radio_x=defaults.radio_x;
             editor->draft.radio_y=defaults.radio_y;
             editor->draft.radio_size=defaults.radio_size;
@@ -328,7 +336,7 @@ static void begin_drag(Editor *editor, const Geometry *geometry)
 {
     EditorView *view = &editor->view;
     for (int order = -1; order <= GROUP_COUNT; ++order) {
-        bool radio=order==GROUP_COUNT || (order<0 && view->group==DISPATCHES && view->police_radio);
+        bool radio=order==GROUP_COUNT || (order<0 && (contains(geometry->police_radio,view->mouse_x,view->mouse_y) || (view->group==DISPATCHES && view->police_radio)));
         int group = radio ? DISPATCHES : order < 0 ? view->group : order;
         Box area = radio ? geometry->police_radio : geometry->groups[group];
         if (area.width <= 0)
@@ -364,7 +372,7 @@ int editor_pointer(Editor *editor, const Geometry *geometry, float horizontal, f
     float local_x = (horizontal - panel.left) / scale, local_y = (vertical - panel.top) / scale;
     view->hover = -1;
     for (int index = 0; index < CONTROL_COUNT; ++index)
-        if ((index < LYRICS_LEFT || index>=BIND_EDITOR || view->group == SONG) && contains(controls[index], local_x, local_y))
+        if ((index!=CARD_BG || (view->group==DISPATCHES && !view->police_radio)) && (index < LYRICS_LEFT || index>=BIND_EDITOR || view->group == SONG) && contains(controls[index], local_x, local_y))
             view->hover = index;
     if (clicked) {
         view->binding=view->bind_error=0;
@@ -374,6 +382,8 @@ int editor_pointer(Editor *editor, const Geometry *geometry, float horizontal, f
             editor->drag = MOVE_PANEL;
             editor->panel_x = view->panel_x;
             editor->panel_y = view->panel_y;
+        } else if (view->hover == CARD_BG) {
+            editor->drag=SLIDE_BG;
         } else if (view->hover == OPACITY) {
             editor->drag = SLIDE;
         } else if (view->hover >= 0) {
@@ -411,6 +421,8 @@ int editor_pointer(Editor *editor, const Geometry *geometry, float horizontal, f
     } else if (editor->drag == MOVE_PANEL) {
         view->panel_x = fmaxf(0, fminf(1, editor->panel_x + delta_x / geometry->width));
         view->panel_y = fmaxf(0, fminf(1, editor->panel_y + delta_y / geometry->height));
+    } else if (editor->drag == SLIDE_BG) {
+        editor->draft.card_bg=clamp((int)roundf((local_x-controls[CARD_BG].left)*100/controls[CARD_BG].width),0,100);
     } else if (editor->drag == SLIDE) {
         style->opacity = clamp((int)roundf((local_x - controls[OPACITY].left) * 100 / controls[OPACITY].width), 0, 100);
     }

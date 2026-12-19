@@ -6,9 +6,9 @@ enum { PANEL_WIDTH = 712, PANEL_HEIGHT = 254, HISTORY_LIMIT = 48 };
 enum {
     GRIP, TAB_DIALOGUE, TAB_DISPATCH, TAB_RADIO, TAB_LYRICS, UNDO, REDO, CENTER_PANEL,
     TOGGLE, SMALLER, LARGER, LANGUAGE, COLOR_FIRST, COLOR_LAST = COLOR_FIRST + 5, OPACITY,
-    RESET, CANCEL, SAVE, LYRICS_LEFT, LYRICS_RIGHT, BIND_EDITOR, BIND_GUIDE, BIND_RESET, CONTROL_COUNT
+    RESET, CANCEL, SAVE, LYRICS_LEFT, LYRICS_RIGHT, BIND_EDITOR, BIND_GUIDE, BIND_RESET, CARD_BG, CONTROL_COUNT
 };
-enum { IDLE, MOVE_TEXT, RESIZE_TEXT, MOVE_PANEL, SLIDE };
+enum { IDLE, MOVE_TEXT, RESIZE_TEXT, MOVE_PANEL, SLIDE, SLIDE_BG };
 enum { KEEP_EDITING, COMMIT_EDIT, DISCARD_EDIT };
 
 typedef struct {
@@ -19,6 +19,8 @@ typedef struct {
 typedef struct {
     Channel channels[GROUP_COUNT];
     unsigned binds[2];
+    int card_bg;
+    uint32_t radio_color;
     int radio_x,radio_y,radio_size;
 } Layout;
 
@@ -34,6 +36,7 @@ typedef struct {
 
 typedef struct {
     bool police_radio, open, undo, redo, failed, cursor;
+    int card_bg;
     int group, hover, binding, bind_error;
     unsigned shown_keys[2];
     float panel_x, panel_y, mouse_x, mouse_y;

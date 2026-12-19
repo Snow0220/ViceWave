@@ -8,6 +8,9 @@ Item {
     objectName: "radioLyricsOverlay"
     property rect videoRect: Qt.rect(0,0,width,height)
     property var music: null
+    property color songInk:"#ffffff"
+    readonly property bool useTint: !Qt.colorEqual(songInk,"#ffffff")
+    readonly property color secondaryInk: useTint ? Qt.darker(songInk,1.10) : "#E5E5E5"
     property string position: "right"
     property int displayMode: 0
     property int sizePreset: 1
@@ -408,7 +411,7 @@ Item {
             font.family:root.lyricFont(text)
             font.pixelSize:Math.max(1,Math.floor(root.lyricSize(text)*line.fontFit))
             font.weight:Font.Normal
-            color:line.current ? "#FAFAFA" : "#E5E5E5"
+            color:line.current ? (root.useTint ? root.songInk : "#FAFAFA") : root.secondaryInk
             style:Text.Outline; styleColor:"#141418"
             horizontalAlignment:line.rowHorizontal || root.position === "top" ? Text.AlignHCenter
                 : root.position === "right" ? Text.AlignRight : Text.AlignLeft
@@ -424,7 +427,7 @@ Item {
             text:line.sourceText; textFormat:Text.PlainText
             font.family:root.lyricFont(text); font.pixelSize:Math.max(1,Math.floor(root.secondarySize(text)*line.fontFit))
             font.italic:!root.hasHan(text)
-            font.weight:Font.Normal; color:"#E5E5E5"; style:Text.Outline; styleColor:"#141418"
+            font.weight:Font.Normal; color:root.secondaryInk; style:Text.Outline; styleColor:"#141418"
             horizontalAlignment:primaryLine.horizontalAlignment
             wrapMode:Text.Wrap
             maximumLineCount:line.inSideColumn && line.current ? root.sideLineLimits[1] : 1
@@ -583,7 +586,7 @@ Item {
                             ? (chineseMedium.status === FontLoader.Ready ? chineseMedium.name : root.uiFont)
                             : (englishMedium.status === FontLoader.Ready ? "Roboto Condensed" : root.englishFont)
                         font.pixelSize:root.mainFontPx*.75; font.weight:Font.Medium
-                        color:"#E5E5E5"; opacity:.82; style:Text.Outline; styleColor:"#141418"
+                        color:root.useTint ? root.songInk : "#E5E5E5"; opacity:.82; style:Text.Outline; styleColor:"#141418"
                         horizontalAlignment:root.position === "left" ? Text.AlignLeft : Text.AlignRight
                         wrapMode:Text.Wrap; maximumLineCount:2; elide:Text.ElideRight
                     }
@@ -591,7 +594,7 @@ Item {
                 Text {
                     objectName:"songArtist"; width:parent.width; text:root.hasTrack ? String(root.music.artist || "") : ""
                     textFormat:Text.PlainText; font.family:root.lyricFont(text); font.pixelSize:root.mainFontPx*.5625; font.weight:Font.Normal
-                    color:"#C4C4C8"; opacity:.65; style:Text.Outline; styleColor:"#141418"
+                    color:root.useTint ? root.secondaryInk : "#C4C4C8"; opacity:.65; style:Text.Outline; styleColor:"#141418"
                     horizontalAlignment:root.position === "left" ? Text.AlignLeft : Text.AlignRight
                     wrapMode:Text.Wrap; maximumLineCount:2; elide:Text.ElideRight
                 }

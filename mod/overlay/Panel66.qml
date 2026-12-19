@@ -1,6 +1,7 @@
 import QtQuick
 Item {
     id:panel
+    property int cardBg:60
     property string editorKey:"F1"
     property string guideKey:"F2"
     property int binding:0
@@ -73,7 +74,7 @@ Item {
         Button {x:562;y:16;width:64;keyIndex:6;title:"重做";dim:!panel.info[3]}
         Button {x:630;y:16;width:68;keyIndex:7;title:"居中"}
         Repeater {
-            model:[["显隐",14],["字号",84],["语言",200],["文字颜色",275],["不透明度",548]]
+            model:[["显隐",14],["字号",84],["语言",200],[panel.group===4?"对白文字颜色":panel.group===1?"卡片文字颜色":"文字颜色",275],[panel.group===1||panel.group===4?"整体不透明度":"不透明度",548]]
             Label {required property var modelData;x:modelData[1];y:62;height:18;font.pixelSize:12;color:"#adb3c6";text:modelData[0]}
         }
         Button {x:14;y:85;width:62;keyIndex:8;title:panel.info[5]?"显示":"隐藏";selected:!!panel.info[5]}
@@ -104,7 +105,18 @@ Item {
         Label {x:15;y:155;height:42;color:panel.info[4]?"#ff859f":"#c4cad8";text:panel.info[4]?"保存失败":"X  "+panel.info[10]+"%     Y  "+panel.info[11]+"%"}
         Button {visible:panel.group===3;x:200;y:158;width:64;keyIndex:22;title:"贴左";selected:panel.info[10]===0}
         Button {visible:panel.group===3;x:269;y:158;width:64;keyIndex:23;title:"贴右";selected:panel.info[10]===100}
-        Label {visible:panel.group!==3;x:188;y:155;width:148;height:42;font.pixelSize:13;color:"#a4abbd";text:panel.group===1||panel.group===4?"按 2 切换警情区域":"方向键微调"}
+        Item {
+            visible:panel.group===1
+            x:200;y:153;width:124;height:44
+            Label {text:"卡片背景";font.pixelSize:12;height:18;color:"#bec5d7"}
+            Label {anchors.right:parent.right;text:panel.cardBg+"%";height:18;font.pixelSize:13;color:panel.pink}
+            Rectangle {y:26;width:124;height:5;radius:3;color:"#444959"
+                Rectangle {width:parent.width*panel.cardBg/100;height:5;radius:3;color:panel.pink
+                    Rectangle {x:parent.width-6;y:-4;width:13;height:13;radius:7;color:"#fff0f8"}
+                }
+            }
+        }
+        Label {visible:panel.group!==3 && panel.group!==1;x:188;y:155;width:148;height:42;font.pixelSize:13;color:"#a4abbd";text:panel.group===1||panel.group===4?"按 2 切换警情卡":"方向键微调"}
         Button {x:342;y:158;width:128;keyIndex:19;title:"重置选区"}
         Button {x:500;y:158;width:92;keyIndex:20;title:"取消"}
         Button {x:14;y:206;width:260;keyIndex:24;selected:panel.binding===1;title:selected?panel.prompt:"HUD 设置     "+panel.editorKey}

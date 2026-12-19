@@ -13,9 +13,9 @@ typedef struct {
     struct {DWORD lo,hi,kind,role; char zh[MAX_TEXT], en[MAX_TEXT], intel[INTEL_TEXT];} calls[3];
     DWORD radio_x,radio_y,hint,voice_size;
     DWORD panel[12];
-    float panel_rect[6]; DWORD bindings[4];
+    float panel_rect[6]; DWORD bindings[4], card_bg, card_ink, voice_ink;
 } QtPacket;
-_Static_assert(offsetof(QtPacket,text)==84 && offsetof(QtPacket,media)==8428 && offsetof(QtPacket,calls)==24860 && offsetof(QtPacket,panel)==38172 && offsetof(QtPacket,bindings)==38244 && sizeof(QtPacket)==38260 && MAX_TEXT==2048,"Qt protocol");
+_Static_assert(offsetof(QtPacket,text)==84 && offsetof(QtPacket,media)==8428 && offsetof(QtPacket,calls)==24860 && offsetof(QtPacket,panel)==38172 && offsetof(QtPacket,bindings)==38244 && offsetof(QtPacket,card_bg)==38260 && offsetof(QtPacket,card_ink)==38264 && offsetof(QtPacket,voice_ink)==38268 && sizeof(QtPacket)==38272 && MAX_TEXT==2048,"Qt protocol");
 #include "startup_hint.h"
 static StartupHint qt_hint;
 static bool qt_guide=true;
@@ -111,6 +111,9 @@ static void qt_publish(Scene *s, HWND hwnd)
     p->bindings[0]=s->layout.binds[0];p->bindings[1]=s->layout.binds[1];
     p->bindings[2]=s->edit.binding;p->bindings[3]=s->edit.bind_error;
     p->voice_size=s->layout.radio_size;
+    p->card_bg=s->layout.card_bg;
+    p->card_ink=dc->color;
+    p->voice_ink=s->layout.radio_color;
     if(route==2){
         Geometry g=hud_geometry();
         if(g.width>0 && g.height>0){
@@ -119,7 +122,7 @@ static void qt_publish(Scene *s, HWND hwnd)
             bool radio=e.group==DISPATCHES && e.police_radio;
             Channel ch=s->layout.channels[e.group];
             DWORD values[]={qt_guide,e.hover+1,e.undo,e.redo,e.failed,ch.enabled,
-                radio?s->layout.radio_size:ch.size,ch.language,ch.color,ch.opacity,
+                radio?s->layout.radio_size:ch.size,ch.language,radio?s->layout.radio_color:ch.color,ch.opacity,
                 radio?s->layout.radio_x:ch.horizontal,radio?s->layout.radio_y:ch.vertical};
             float rect[]={b.left/g.width,b.top/g.height,b.width/g.width,b.height/g.height,
                 e.cursor?e.mouse_x/g.width:-1,e.cursor?e.mouse_y/g.height:-1};

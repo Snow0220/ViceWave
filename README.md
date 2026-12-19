@@ -8,7 +8,7 @@
 ![VISE](https://img.shields.io/badge/VISE-0.7.1-87e6d7?style=flat-square&labelColor=24283b)
 ![Game](https://img.shields.io/badge/游戏版本-1.0.2.1-ffb4d3?style=flat-square&labelColor=24283b)
 
-[**下载 V1.0 正式版**](https://github.com/yang17666416696-hub/ViceWave/releases/download/v1.0/ViceWave-v1.0-Windows.zip)　·　[更新说明](https://github.com/yang17666416696-hub/ViceWave/releases/tag/v1.0)　·　[反馈问题](https://github.com/yang17666416696-hub/ViceWave/issues)
+[**下载 V2.0 正式版**](https://github.com/yang17666416696-hub/ViceWave/releases/download/v2.0/ViceWave-v2.0-Windows.zip)　·　[更新说明](https://github.com/yang17666416696-hub/ViceWave/releases/tag/v2.0)　·　[反馈问题](https://github.com/yang17666416696-hub/ViceWave/issues)
 
 </div>
 
@@ -17,15 +17,21 @@
 | 频道 | 游戏内效果 |
 | --- | --- |
 | 路人对白 | 中英双语、说话人标识，可选自动避让 |
-| 警方调度 | 警情卡与警方对白可分别移动、调整字号 |
+| 警方调度 | 警情卡与警方对白可分别移动、调整字号和文字颜色。卡片背景透明度可单独调节 |
 | 电台节目 | 独立调整位置、颜色和可见度 |
-| 歌曲歌词 | 滚动歌词、曲名和动态音柱，支持左右贴边与底部布局 |
+| 歌曲歌词 | 可调色的滚动歌词、曲名和动态音柱，支持左右贴边与底部布局 |
 
 字幕通过独立 Qt 叠加层显示。游戏会自动启动 ViceWave，无需单独安装 Python 或 Qt。
 
+## 从 V1.0 升级
+
+退出游戏和启动器，选择原安装目录，直接覆盖安装。保留原有设置，升级时请勿勾选「恢复安装前的字幕版本」。
+
+按 **F1** 后直接点警情卡，可调整文字颜色和背景不透明度。点「调度中心」所在的对白区可单独调整对白正文颜色。调度中心、警员和空中支援的身份标签仍按角色自动换色。
+
 ## 第一次安装
 
-1. 退出游戏和启动器。下载并解压 **ViceWave-v1.0-Windows.zip**，运行 **ViceWave-v1.0-Setup.exe**。
+1. 退出游戏和启动器。下载并解压 **ViceWave-v2.0-Windows.zip**，运行 **ViceWave-v2.0-Setup.exe**。
 2. 点击「直接选择启动器 .exe」，选平时启动游戏的程序。也可以选它所在的文件夹，安装器会寻找 bin。
 3. 核对游戏路径和 VISE 提示，点击「开始安装」。完成后用原启动器进入游戏，按 **F1** 调整布局。
 

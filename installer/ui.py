@@ -91,7 +91,7 @@ class Job(QThread):
 class Window(QWidget):
     def __init__(self):
         super().__init__()
-        self.setWindowTitle('ViceWave · 罪城声浪   V1.0')
+        self.setWindowTitle('ViceWave · 罪城声浪   V2.0')
         self.setWindowFlags(Qt.Window|Qt.FramelessWindowHint)
         self.setFixedSize(824,546);self.setWindowIcon(QIcon(icon()))
         self.setStyleSheet("""QWidget {background:#111420;color:#f4f2fa;font-size:15px}
@@ -112,7 +112,7 @@ class Window(QWidget):
         def btn(t,x,y,w,h,fn,name=''):
             b=QPushButton(t,self);b.setGeometry(x,y,w,h);b.setObjectName(name);b.clicked.connect(fn);b.setCursor(Qt.PointingHandCursor);return b
         label('罪 城 声 浪',43,106,155,34,20,'#f6d4e7',600)
-        label('HUD   /   V1.0',43,146,190,22,12,'#aaaac4',600)
+        label('HUD   /   V2.0',43,146,190,22,12,'#aaaac4',600)
         self.quit=btn('×',774,12,35,33,self.close)
         self.quit.setStyleSheet('background:#b4101223;border:none;font-size:22px;border-radius:15px')
         self.head=label('',40,208,742,40,23,'#fff8fc',650)

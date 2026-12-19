@@ -877,6 +877,13 @@ Item {
         const c = Qt.darker(color, 1)
         return Qt.rgba(c.r,c.g,c.b,alpha)
     }
+    property color voiceInkColor:"#ffffff"
+    property color cardInkColor:"#ffffff"
+    function cardTextColor(ink) {
+        return Qt.colorEqual(cardInkColor,"#ffffff") ? ink :
+            Qt.rgba(cardInkColor.r*ink.r,cardInkColor.g*ink.g,cardInkColor.b*ink.b,ink.a)
+    }
+    property real cardBackground:0.60
     readonly property color cPlateBg:       Qt.rgba(0.063,0.063,0.063,0.60)
     readonly property color cCaptionBg:     Qt.rgba(0.055,0.055,0.055,0.60)
     readonly property color cPlateStroke:   tintAlpha(wantedRailTone,0.62)
@@ -1686,7 +1693,7 @@ Item {
                         DampedScalar { id: cardW; objectName: "policeCardWidthMotion"; target: statusCard.targetWidth; deferred: root.geometryHolding && target < value; settleHidden: !statusPresence.shown || statusPresence.progress === 0 }
                         DampedScalar { id: cardH; objectName: "policeCardHeightMotion"; target: statusCard.targetHeight; deferred: root.geometryHolding && target < value; settleHidden: !statusPresence.shown || statusPresence.progress === 0 }
                         radius: root.statusCornerRadius
-                        color: root.cPlateBg
+                        color: Qt.rgba(0.063,0.063,0.063,root.cardBackground)
                         border.width: 0
                         clip: true
 
@@ -1834,7 +1841,7 @@ Item {
                                         Layout.fillWidth: true
                                         text: root.headerLabel
                                         horizontalAlignment: Text.AlignHCenter
-                                        color: root.isStandDown ? root.cInkSecondary : root.cInkPrimary
+                                        color: root.cardTextColor(root.isStandDown ? root.cInkSecondary : root.cInkPrimary)
                                         font.pixelSize: root.mergeSearch ? root.pxBody : root.pxHeadline
                                         elide: Text.ElideRight
                                     }
@@ -1847,7 +1854,7 @@ Item {
                                         Layout.alignment: Qt.AlignVCenter
                                         visible: root.primaryStatusUpdatedAt >= 0
                                         text: root.formatAge(root.primaryStatusUpdatedAt, false)
-                                        color: root.ageInk(root.primaryStatusUpdatedAt)
+                                        color: root.cardTextColor(root.ageInk(root.primaryStatusUpdatedAt))
                                         font.pixelSize: root.pxMeta
                                         Layout.preferredWidth: headerRow.edgeWidth
                                         Layout.minimumWidth: headerRow.edgeWidth
@@ -1878,14 +1885,14 @@ Item {
                                         Layout.fillWidth: true
                                         text: root.mergeSearch ? "搜索通报" : root.searchLabel
                                             horizontalAlignment: Text.AlignHCenter
-                                        color: root.searchObj ? root.factValueInk(root.searchObj.updatedAt, false) : root.cInkSecondary
+                                        color: root.cardTextColor(root.searchObj ? root.factValueInk(root.searchObj.updatedAt, false) : root.cInkSecondary)
                                         font.pixelSize: root.pxMeta
                                     }
                                     HudText {
                                         objectName: "policeSearchAge"
                                         visible: false
                                         text: root.searchObj ? root.formatAge(root.searchObj.updatedAt, false) : ""
-                                        color: root.searchObj ? root.ageInk(root.searchObj.updatedAt) : root.cInkMuted
+                                        color: root.cardTextColor(root.searchObj ? root.ageInk(root.searchObj.updatedAt) : root.cInkMuted)
                                         font.pixelSize: root.pxMeta
                                         Layout.preferredWidth: root.ageColumnWidth
                                         Layout.minimumWidth: root.ageColumnWidth
@@ -1948,7 +1955,7 @@ Item {
                                             text: (mobilityBlock.presented && (mobilityBlock.presented.mode === "foot"
                                                 || root.isAirborne(mobilityBlock.presented))) ? "移动" : "载具"
                                             horizontalAlignment: Text.AlignHCenter
-                                            color: root.cInkMuted
+                                            color: root.cardTextColor(root.cInkMuted)
                                             font.pixelSize: root.pxMeta
                                             Layout.preferredWidth: root.labelColumnWidth
                                             Layout.minimumWidth: root.labelColumnWidth
@@ -2030,7 +2037,7 @@ Item {
                                             Layout.alignment: Qt.AlignVCenter
                                             visible: false
                                             text: mobilityBlock.presented ? root.formatAge(mobilityBlock.presented.updatedAt, false) : ""
-                                            color: mobilityBlock.presented ? root.ageInk(mobilityBlock.presented.updatedAt) : root.cInkMuted
+                                            color: root.cardTextColor(mobilityBlock.presented ? root.ageInk(mobilityBlock.presented.updatedAt) : root.cInkMuted)
                                             font.pixelSize: root.pxMeta
                                             Layout.preferredWidth: root.ageColumnWidth
                                             Layout.minimumWidth: root.ageColumnWidth
@@ -2107,7 +2114,7 @@ Item {
                                             Layout.alignment: Qt.AlignVCenter
                                             Layout.fillWidth: true
                                             text: locationBlock.presented ? String(locationBlock.presented.place) : ""
-                                            color: locationBlock.presented ? root.factValueInk(locationBlock.presented.updatedAt, false) : root.cInkPrimary
+                                            color: root.cardTextColor(locationBlock.presented ? root.factValueInk(locationBlock.presented.updatedAt, false) : root.cInkPrimary)
                                             font.family: root.uiFont
                                             font.pixelSize: root.pxBody
                                             font.weight: Font.Medium
@@ -2121,7 +2128,7 @@ Item {
                                             Layout.alignment: Qt.AlignVCenter
                                             visible: false
                                             text: locationBlock.presented ? root.formatAge(locationBlock.presented.updatedAt, false) : ""
-                                            color: locationBlock.presented ? root.ageInk(locationBlock.presented.updatedAt) : root.cInkMuted
+                                            color: root.cardTextColor(locationBlock.presented ? root.ageInk(locationBlock.presented.updatedAt) : root.cInkMuted)
                                             font.pixelSize: root.pxMeta
                                             Layout.preferredWidth: root.ageColumnWidth
                                             Layout.minimumWidth: root.ageColumnWidth
@@ -2166,7 +2173,7 @@ Item {
                                             objectName: "policeAppearanceHeading"
                                             text: "警方掌握的外观"
                                             horizontalAlignment: Text.AlignHCenter
-                                            color: root.cInkMuted
+                                            color: root.cardTextColor(root.cInkMuted)
                                             font.pixelSize: root.pxMeta
                                         }
                                         RowLayout {
@@ -2197,7 +2204,7 @@ Item {
                                                     objectName: "policeThreatLabel"
                                                     anchors.centerIn: parent
                                                     text: threatPresence.content ? String(threatPresence.content.label) : ""
-                                                    color: threatPresence.content ? root.factValueInk(threatPresence.content.updatedAt,false) : root.cInkSecondary
+                                                    color: root.cardTextColor(threatPresence.content ? root.factValueInk(threatPresence.content.updatedAt,false) : root.cInkSecondary)
                                                     font.pixelSize: root.pxMeta
                                                 }
                                             }
@@ -2217,7 +2224,7 @@ Item {
                                                     anchors.centerIn: parent
                                                     text: root.suspectsObj ? String(root.suspectsObj.label || "身份已确认")
                                                         : "身份已确认"
-                                                    color: root.cInkSecondary
+                                                    color: root.cardTextColor(root.cInkSecondary)
                                                     font.pixelSize: Math.max(11, root.pxMeta - 1)
                                                 }
                                             }
@@ -2294,7 +2301,7 @@ Item {
                                                         width: parent.width; visible: !personAppearance.fact.rows.length && text.length > 0
                                                         text: root.appearanceText(personAppearance.fact)
                                                         horizontalAlignment: Text.AlignHCenter
-                                                        color: root.factValueInk(personAppearance.updatedAt,false)
+                                                        color: root.cardTextColor(root.factValueInk(personAppearance.updatedAt,false))
                                                         font.pixelSize: root.pxBody
                                                         elide: Text.ElideRight; wrapMode: Text.NoWrap
                                                     }
@@ -2402,7 +2409,7 @@ Item {
                                                 default:           return ""
                                                 }
                                             }
-                                            color: root.cInkSecondary
+                                            color: root.cardTextColor(root.cInkSecondary)
                                             font.pixelSize: root.pxMeta
                                         }
                                     }
@@ -2512,7 +2519,7 @@ Item {
                                                         Layout.fillWidth: true
                                                         Layout.minimumWidth: 0
                                                         text: root.stageLabel(depChip.modelData)
-                                                        color: root.factValueInk(depChip.modelData.updatedAt, false)
+                                                        color: root.cardTextColor(root.factValueInk(depChip.modelData.updatedAt, false))
                                                         elide: Text.ElideRight
                                                         font.pixelSize: root.pxMeta
                                                     }
@@ -2521,7 +2528,7 @@ Item {
                                                         Layout.alignment: Qt.AlignVCenter
                                                         visible: false
                                                         text: root.formatAge(depChip.modelData.updatedAt, true)
-                                                        color: root.ageInk(depChip.modelData.updatedAt)
+                                                        color: root.cardTextColor(root.ageInk(depChip.modelData.updatedAt))
                                                         font.pixelSize: Math.max(11, root.pxMeta - 1)
                                                         Layout.preferredWidth: root.chipAgeColumnWidth
                                                         Layout.minimumWidth: root.chipAgeColumnWidth
@@ -3168,7 +3175,7 @@ Item {
                         text: plate.singleLine(plate.presented.text)
                         richText: plate.presented.provisional ? plate.singleLine(plate.presented.richHtml) : root.escapeHtml(text)
                         textObjectName: "policeCaptionPrimaryLine"
-                        color: root.cInkPrimary
+                        color: root.voiceInkColor
                         font.family: root.captionFont(text)
                         font.pixelSize: root.pxCaption
                         font.weight: Font.Medium
@@ -3187,7 +3194,7 @@ Item {
                         width: parent.width
                         text: plate.singleLine(plate.presented.sourceText)
                         textObjectName: "policeCaptionSourceLine"
-                        color: root.cSourceText
+                        color: Qt.rgba(root.voiceInkColor.r*root.cSourceText.r,root.voiceInkColor.g*root.cSourceText.g,root.voiceInkColor.b*root.cSourceText.b,root.cSourceText.a)
                         font.family: root.englishFont
                         font.pixelSize: root.pxSource
                         font.weight: Font.Medium

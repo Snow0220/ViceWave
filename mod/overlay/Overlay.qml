@@ -3,6 +3,9 @@ import QtQuick
 Item {
     id: root
     property int route: 0
+    property int cardBg:60
+    property int cardInk:0xffffff
+    property int voiceInk:0xffffff
     property real clock: 0
     property var policeData: ({})
     property var dialogue: ({lines:[], x:50, y:90, size:27, opacity:100, color:"#fafafa"})
@@ -22,6 +25,9 @@ Item {
         Timer { id:retire;interval:450;onTriggered:if(!policeHost.requested)policeHost.active=false }
         sourceComponent: PoliceChannelOverlay {
             currentTimeSec: root.clock
+            cardBackground:root.cardBg/100
+            cardInkColor:"#"+root.cardInk.toString(16).padStart(6,"0")
+            voiceInkColor:"#"+root.voiceInk.toString(16).padStart(6,"0")
             showSourceText: true
             opacity: (root.policeData.opacity??100)/100
             property real zoom:Math.max(.5,Math.min(1.78,(root.policeData.size??27)/27))
@@ -132,6 +138,7 @@ Item {
         active:root.route===1 && !!root.dialogue.song
         sourceComponent: RadioLyricsOverlay {
             property var settings:root.dialogue.song || ({})
+            songInk:settings.color || "#ffffff"
             music:settings.music || null
             displayMode:settings.mode??2
             opacity:(settings.opacity??100)/100
@@ -166,7 +173,7 @@ Item {
             anchors.centerIn: parent
             font.pixelSize: Math.max(12, Math.round(19*root.unit))
             color:"#fff"
-            text: "ViceWave V1.0  QT  |  "+Math.round(root.width*Screen.devicePixelRatio)+" x "+Math.round(root.height*Screen.devicePixelRatio)+"  |  Ctrl+Alt+O  Native"
+            text: "ViceWave V2.0  QT  |  "+Math.round(root.width*Screen.devicePixelRatio)+" x "+Math.round(root.height*Screen.devicePixelRatio)+"  |  Ctrl+Alt+O  Native"
         }
     }
     property var shortcuts:[112,113,0,0]
@@ -254,7 +261,7 @@ Item {
         active:root.route===2
         sourceComponent:Item {
             Guide65 {guideKey:root.guideKey;visible:!!root.panelData[0];u:root.unit;family:fontSC.name;mode:root.guideState}
-            Panel66 {editorKey:root.editorKey;guideKey:root.guideKey;binding:root.shortcuts[2];invalid:!!root.shortcuts[3];anchors.fill:parent;family:fontSC.name;mode:root.guideState;info:root.panelData}
+            Panel66 {cardBg:root.cardBg;editorKey:root.editorKey;guideKey:root.guideKey;binding:root.shortcuts[2];invalid:!!root.shortcuts[3];anchors.fill:parent;family:fontSC.name;mode:root.guideState;info:root.panelData}
         }
     }
 }

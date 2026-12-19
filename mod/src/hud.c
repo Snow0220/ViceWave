@@ -624,8 +624,14 @@ static int police_measure(const char *utf8, unsigned kind, int *height)
     return (size.cx + police_ss / 2) / police_ss;
 }
 
+static uint32_t card_text_tint=0xffffff;
 static void police_text(int x, int y, const char *utf8, unsigned kind, const uint8_t *rgb)
 {
+    uint8_t tinted[3];
+    if(card_text_tint!=0xffffff && rgb[0]==rgb[1] && rgb[1]==rgb[2]){
+        for(int k=0;k<3;k++)tinted[k]=(uint8_t)((rgb[k]*((card_text_tint>>(16-k*8))&255)+127)/255);
+        rgb=tinted;
+    }
     wchar_t text[512];
     if (!utf8 || !utf8[0] || !MultiByteToWideChar(CP_UTF8, 0, utf8, -1, text, 512))
         return;
@@ -725,6 +731,7 @@ typedef struct {
     bool ticker; /* DispatchTicker: primary is one clipped line that scrolls when it overflows. */
     int ticker_overflow, ticker_box;
     uint8_t ink[3];
+    uint32_t text_rgb;
 } PlateLayout;
 
 typedef struct {
@@ -1220,7 +1227,7 @@ static void police_icon(int x, int y, unsigned role, const uint8_t *rgb)
 
 static void plate_render(const PlateLayout *plate)
 {
-    static const uint8_t white[] = {255, 255, 255}, grey[] = {196, 196, 196};
+    unsigned c=plate->text_rgb; uint8_t white[]={c>>16,c>>8,c},grey[]={white[0]*196/255,white[1]*196/255,white[2]*196/255};
     int badge_text_h = 0, primary_h = 0, source_h = 0;
     police_begin();
     police_measure(plate->label, P_BADGE, &badge_text_h);
@@ -1442,9 +1449,9 @@ static void ticker_paint(unsigned slot, const PlateLayout *plate, Box full, floa
     size_t pixels = (size_t)width * height;
     for (size_t pos = 0; pos < pixels; ++pos) {
         unsigned coverage = ticker->mask[pos] & 255;
-        ticker->rgba[pos * 4] = 255;
-        ticker->rgba[pos * 4 + 1] = 255;
-        ticker->rgba[pos * 4 + 2] = 255;
+        ticker->rgba[pos * 4] = plate->text_rgb>>16;
+        ticker->rgba[pos * 4 + 1] = plate->text_rgb>>8;
+        ticker->rgba[pos * 4 + 2] = plate->text_rgb;
         ticker->rgba[pos * 4 + 3] = (uint8_t)coverage;
     }
     if (!police_upload(&ticker->canvas,ticker->rgba,width,height))
@@ -2303,7 +2310,7 @@ static void status_render(uint64_t now, float clip_w, float clip_h)
     police_upload(&status_canvas, police_rgba, police_cw, police_ch);
 }
 
-static void status_chrome(const vise_draw_api_v1 *draw, Box area, float scale, float alpha, uint64_t now)
+static void status_chrome(const vise_draw_api_v1 *draw, Box area, float scale, float alpha, uint64_t now,int card_bg)
 {
     if (!draw->draw_rect || alpha <= 0)
         return;
@@ -2316,7 +2323,7 @@ static void status_chrome(const vise_draw_api_v1 *draw, Box area, float scale, f
         tone_sample(now, sampled);
     }
     float red = sampled[0] / 255.0f, green = sampled[1] / 255.0f, blue = sampled[2] / 255.0f;
-    float fill = 0.62f * alpha;
+    float fill = card_bg*0.01f * alpha;
     if (!status_dashed) {
         draw->draw_rect(draw->ctx, area.left, area.top, area.width, area.height, red, green, blue, fill, radius);
         draw->draw_rect(draw->ctx, area.left + edge, area.top + edge, area.width - 2 * edge, area.height - 2 * edge,
@@ -2779,6 +2786,7 @@ static void dispatch_stack(const vise_draw_api_v1 *draw, Geometry *geometry, Sce
         uint64_t id = scene->frame.dispatch_ids[slot];
         PlateLayout plate;
         bool ready = caption->alpha > 0 && plate_layout(caption, channel, &plate);
+        plate.text_rgb=scene->layout.radio_color;
         if (ready) {
             any_dispatch = true;
             if (caption->intel[0])
@@ -2803,7 +2811,7 @@ static void dispatch_stack(const vise_draw_api_v1 *draw, Geometry *geometry, Sce
             bool changed = key->language != caption->language || key->role != plate.role ||
                 key->has_source != plate.has_source || strcmp(key->primary, plate.primary) ||
                 strcmp(key->source, plate.source) || strcmp(key->label, plate.label);
-            bool fresh = !layers[lane].canvas;
+            bool fresh = !layers[lane].canvas || plate_saved[slot].text_rgb!=plate.text_rgb;
             bool has_text = key->primary[0] || key->label[0];
             if (fresh || !changed) {
                 if (fresh)
@@ -2921,14 +2929,16 @@ static void dispatch_stack(const vise_draw_api_v1 *draw, Geometry *geometry, Sce
             spring_step(&card_width_motion, (float)status_width, now);
             spring_step(&card_height_motion, (float)status_height, now);
         }
-        uint32_t signature = status_signature_now();
+        uint32_t signature = status_signature_now() ^ channel->color;
         uint64_t second = now / 1000;
         bool clipping = !editing && !card_fresh;
         if (signature != status_signature || second != status_built_second || !status_canvas ||
             now < status_anim_until || (status_pulse && now >= status_built_ms + 50) ||
             (!editing && status_motion_pending(now))) {
             bool changed_signature = signature != status_signature || !status_canvas;
+            card_text_tint=channel->color;
             status_render(now, clipping ? card_width_motion.value : 0, clipping ? card_height_motion.value : 0);
+            card_text_tint=0xffffff;
             status_built_ms = now;
             if (changed_signature)
                 status_anim_until = now + 760;
@@ -2997,7 +3007,7 @@ static void dispatch_stack(const vise_draw_api_v1 *draw, Geometry *geometry, Sce
         float alpha = channel_alpha * appear;
         if (editing && (!channel->enabled || alpha < 0.2f))
             alpha = 0.23f;
-        status_chrome(draw, panel, unit, alpha, now);
+        status_chrome(draw, panel, unit, alpha, now,scene->layout.card_bg);
         /* statusRestingOpacity: 1.0 while radio captions are visible, otherwise 0.88. */
         float content_alpha = alpha * (count ? 1.0f : 0.88f) *
             ease_out_cubic(fmaxf(0, fminf(1, (progress - 0.45f) / 0.55f)));
@@ -3626,6 +3636,7 @@ static void lyrics(const vise_draw_api_v1 *draw, Geometry *geometry, Scene *scen
         if (strcmp(scene->frame.lines[lane].zh, scene->frame.lines[ACTIVE].zh) == 0 &&
             strcmp(scene->frame.lines[lane].original, scene->frame.lines[ACTIVE].original) == 0)
             look.color = 0xFAFAFA;
+        if(channel->color!=0xffffff)look.color=channel->color;
         if (!prepare(&layers[lane], &scene->frame.lines[lane], &look, false))
             continue;
         ready[lane] = 1;
@@ -3940,11 +3951,13 @@ static void tools(const vise_draw_api_v1 *draw, const Geometry *geometry, const 
     if (!create_surface())
         return;
     EditorView view = scene->edit;
+    view.card_bg=scene->layout.card_bg;
     Channel channel = scene->layout.channels[view.group];
     Box panel = editor_panel(&view, geometry);
     panel_selection(draw, geometry, &view);
     if(scene->qt_panel) return;
     if(view.group==DISPATCHES && view.police_radio){
+        channel.color=scene->layout.radio_color;
         channel.size=scene->layout.radio_size;
         channel.horizontal=scene->layout.radio_x;
         channel.vertical=scene->layout.radio_y;
@@ -3954,7 +3967,7 @@ static void tools(const vise_draw_api_v1 *draw, const Geometry *geometry, const 
         toolbox = bridge.create(bridge.ctx, CANVAS_WIDTH, CANVAS_HEIGHT);
     if (!toolbox)
         return;
-    if (last_view.binding!=view.binding || last_view.bind_error!=view.bind_error || memcmp(last_view.shown_keys,view.shown_keys,sizeof view.shown_keys) || !same_editor_view(&last_view, &view) || !same_channel(&last_channel, &channel)) {
+    if (last_view.card_bg!=view.card_bg || last_view.binding!=view.binding || last_view.bind_error!=view.bind_error || memcmp(last_view.shown_keys,view.shown_keys,sizeof view.shown_keys) || !same_editor_view(&last_view, &view) || !same_channel(&last_channel, &channel)) {
         memset(mask, 0, sizeof rgba);
         mask_top = rgba_top = 0;
         mask_bottom = rgba_bottom = CANVAS_HEIGHT;

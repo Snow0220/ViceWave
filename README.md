@@ -8,7 +8,7 @@
 ![VISE](https://img.shields.io/badge/VISE-0.7.1-87e6d7?style=flat-square&labelColor=24283b)
 ![Game](https://img.shields.io/badge/游戏版本-1.0.2.1-ffb4d3?style=flat-square&labelColor=24283b)
 
-[**下载 V2.0 正式版**](https://github.com/yang17666416696-hub/ViceWave/releases/download/v2.0/ViceWave-v2.0-Windows.zip)　·　[更新说明](https://github.com/yang17666416696-hub/ViceWave/releases/tag/v2.0)　·　[反馈问题](https://github.com/yang17666416696-hub/ViceWave/issues)
+[**下载 V2.0 正式版**](https://github.com/yang17666416696-hub/ViceWave/releases/download/v2.0/ViceWave-v2.0-Smart-Windows.zip)　·　[更新说明](https://github.com/yang17666416696-hub/ViceWave/releases/tag/v2.0)　·　[反馈问题](https://github.com/yang17666416696-hub/ViceWave/issues)
 
 </div>
 
@@ -31,8 +31,8 @@
 
 ## 第一次安装
 
-1. 退出游戏和启动器。下载并解压 **ViceWave-v2.0-Windows.zip**，运行 **ViceWave-v2.0-Setup.exe**。
-2. 点击「直接选择启动器 .exe」，选平时启动游戏的程序。也可以选它所在的文件夹，安装器会寻找 bin。
+1. 退出游戏和启动器。下载并解压 **ViceWave-v2.0-Smart-Windows.zip**，运行 **ViceWave-v2.0-Smart-Setup.exe**。
+2. 选择启动器或所在文件夹，安装器会向下查找最多 5 层，无需 bin。若找到多个版本或只在相邻目录找到游戏，请核对完整路径。跨盘安装可点「选择游戏本体」，直接选 `game_scarlett_master.exe`。
 3. 核对游戏路径和 VISE 提示，点击「开始安装」。完成后用原启动器进入游戏，按 **F1** 调整布局。
 
 > 找不到启动器？右键桌面快捷方式，选择「打开文件所在的位置」。下载时请选择 Windows 安装包，GitHub 自动生成的 Source code 只包含源码。

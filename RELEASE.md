@@ -1,4 +1,6 @@
-**Windows 玩家请下载 ViceWave-v2.0-Windows.zip**，解压后运行 ViceWave-v2.0-Setup.exe。
+**Windows 玩家请下载 ViceWave-v2.0-Smart-Windows.zip**，解压后运行 ViceWave-v2.0-Smart-Setup.exe。
+
+新版安装器支持多层目录识别、相邻目录确认与多版本选择。跨盘安装可直接选择 game_scarlett_master.exe。
 
 - 电台歌词支持自定义文字颜色。
 - 警情卡可直接调节背景不透明度和文字颜色。

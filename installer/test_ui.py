@@ -24,3 +24,24 @@ with tempfile.TemporaryDirectory() as tmp:
     app.processEvents()
     assert w.state==3 and not (d/'plugins/ViceWave.asi').exists()
     print('GUI navigation, install and restore passed')
+with tempfile.TemporaryDirectory() as tmp:
+    root=Path(tmp)
+    launcher=root/'启动器';launcher.mkdir()
+    game=root/'Enhanced UltimateVodka-0.7.7'/'client'/'x64'
+    game.mkdir(parents=True);(game/GAME).touch()
+    assert resolve(str(root))==game
+    assert resolve(str(game/GAME))==game
+    assert resolve(str(launcher),lambda paths,nearby: paths[0] if nearby else None)==game
+    try:resolve(str(launcher),lambda *args:None);assert False
+    except ValueError:pass
+    b=root/'另一版';b.mkdir();(b/GAME).touch()
+    assert resolve(str(root),lambda paths,nearby:b if len(paths)==2 else None)==b
+    assert resolve(str(b))==b
+    (b/GAME).unlink();(b/'vise_core.dll').touch()
+    assert resolve(str(b))==b
+    backup=root/'ViceWave-Backup-old';backup.mkdir();(backup/GAME).touch()
+    assert resolve(str(root))==game
+    w.start();w.path.setText(str(root));w.next.click()
+    assert w.state==1 and w.job.d==game and w.game.isHidden()
+    w.prev.click();assert w.game.isVisible()
+    print('Smart detection tests passed')

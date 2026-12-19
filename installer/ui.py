@@ -4,7 +4,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parent))
 import install as core
 from PySide6.QtCore import Qt,QRectF,QPointF,QThread,Signal,QTimer,QSize
 from PySide6.QtGui import QPainter,QColor,QPen,QPolygonF,QLinearGradient,QFont,QIcon,QPixmap,QFontDatabase
-from PySide6.QtWidgets import QApplication,QWidget,QPushButton,QLabel,QLineEdit,QFileDialog,QCheckBox,QProgressBar
+from PySide6.QtWidgets import QApplication,QWidget,QPushButton,QLabel,QLineEdit,QFileDialog,QCheckBox,QProgressBar,QInputDialog
 def logo(p,x,y,s):
     p.save();p.translate(x,y);p.scale(s,s)
     for col,pts in [('#ff94c3',[(2,6),(10,24),(20,3)]),('#85efdb',[(19,14),(24,25),(30,10),(36,22),(44,5)])]:
@@ -61,18 +61,62 @@ def art(p):
     for i in range(58):
         h=int((.5+.5*math.sin(i*.59))*r.randint(3,17)+2)
         p.fillRect(212+i*3,124-h//2,2,h,QColor('#fc99bd' if i<26 else '#7ddacb'))
-def resolve(text):
-    if not text.strip():raise ValueError('请先选择启动器，或选择它所在的文件夹。')
+GAME='game_scarlett_master.exe'
+class Choices(ValueError):
+    def __init__(self,paths):
+        self.paths=sorted(paths,key=lambda p:str(p).casefold())
+        super().__init__('发现多个游戏目录，请选择平时使用的版本。')
+
+def resolve(text,choose=None):
+    if not text.strip():raise ValueError('请先选择启动器、游戏程序或所在文件夹。')
     p=Path(text.strip().strip('"'))
     if p.is_file():p=p.parent
-    if not p.is_dir():raise ValueError('没有找到这个文件夹，请重新选择。')
-    def valid(d):return (d/'game_scarlett_master.exe').is_file() or (d/'vise_core.dll').is_file()
-    for d in [p/'bin',p]+([p.parent] if p.name.lower()=='plugins' else []):
-        if valid(d):return d.resolve()
-    hits=[d/'bin' for d in p.iterdir() if d.is_dir() and valid(d/'bin')]
-    if len(hits)==1:return hits[0].resolve()
-    if hits:raise ValueError('找到多个游戏版本，请直接选择平时使用的启动器。')
-    raise ValueError('没找到游戏。请选启动器所在文件夹，或直接选游戏的 bin 文件夹。')
+    if not p.is_dir():raise ValueError('找不到该位置，请重新选择游戏目录。')
+    p=p.resolve()
+    if p.name.lower()=='plugins':p=p.parent
+    def valid(d,name):
+        f=d/name
+        return f.is_file() and not f.is_symlink()
+    def allowed(d):
+        return not (d.is_symlink() or getattr(d,'is_junction',lambda:False)() or
+            d.name.casefold() in {'plugins','windows','node_modules','$recycle.bin','system volume information','.git','appdata'} or
+            d.name.lower().startswith(('vicewave-backup','vicesub-','stage-')))
+    def scan(start,depth,exclude=None):
+        queue=[(start,0)]
+        found=set()
+        for d,level in queue:
+            if valid(d,GAME):
+                found.add(d)
+                continue
+            if level>=depth:continue
+            try:
+                with os.scandir(d) as entries:
+                    for e in entries:
+                        if not e.is_dir(follow_symlinks=False):continue
+                        child=Path(e.path)
+                        if child==exclude or not allowed(child):continue
+                        if len(queue)>=600:raise ValueError('目录范围太大，请选更具体的游戏文件夹或直接选择 '+GAME)
+                        queue.append((child,level+1))
+            except OSError:continue
+        return found
+    if valid(p,GAME):return p
+    if p.parent==p:raise ValueError('请选择游戏所在的文件夹，或直接选择 '+GAME)
+    found=scan(p,5)
+    if not found:
+        cores=[d for d in (p,p/'bin') if allowed(d) and valid(d,'vise_core.dll')]
+        if cores:found=set(cores)
+    nearby=False
+    if not found and p.parent!=p.parent.parent and p.parent!=Path.home() and p.parent.name.lower() not in ('users','program files','program files (x86)','windows'):
+        found=scan(p.parent,4,p)
+        nearby=True
+    if not found:raise ValueError('未找到游戏。请点「选择游戏本体」，选择 '+GAME+'，无需创建 bin 文件夹。')
+    if len(found)==1 and not nearby:return next(iter(found))
+    options=Choices(found)
+    if not choose:raise options
+    selected=choose(options.paths,nearby)
+    if selected not in found:raise ValueError('未选择游戏版本，请重新选择游戏本体。')
+    return selected
+
 class Job(QThread):
     result=Signal(bool,str)
     def run(self):
@@ -121,6 +165,7 @@ class Window(QWidget):
         self.path.setPlaceholderText(r'例如  D:\GTA6\GTA6lmb')
         self.pick=btn('选择文件夹',654,297,130,48,self.browse)
         self.exe=btn('直接选择启动器 .exe   ↗',41,353,256,34,self.file,'link')
+        self.game=btn('选择游戏本体 .exe   ↗',310,353,249,34,self.game_file,'link')
         self.tip=label('',41,391,742,49,14,'#aab1c9')
         self.option=QCheckBox('恢复安装前的字幕版本',self);self.option.setGeometry(40,474,527,44)
         self.next=btn('检查安装位置   →',589,470,195,49,self.advance,'go')
@@ -139,6 +184,16 @@ class Window(QWidget):
         if e.position().y()<188:self.windowHandle().startSystemMove()
     def closeEvent(self,e):
         if self.job.isRunning():e.ignore()
+    def choose_game(self,paths,nearby):
+        items=[str(d) for d in paths]
+        title='在相邻位置发现游戏，请确认版本' if nearby else '选择要安装的游戏版本'
+        value,ok=QInputDialog.getItem(self,'ViceWave',title,items,0,False)
+        if ok and value:
+            self.path.setText(value)
+            return Path(value)
+    def game_file(self):
+        x=QFileDialog.getOpenFileName(self,'选择游戏本体',self.path.text(),'游戏本体 ('+GAME+')')[0]
+        if x:self.path.setText(str(Path(x).parent))
     def file(self):
         x=QFileDialog.getOpenFileName(self,'选平时启动游戏的程序','','启动器 (*.exe)')[0]
         if x:self.path.setText(str(Path(x).parent))
@@ -147,25 +202,25 @@ class Window(QWidget):
         if x:self.path.setText(x)
     def start(self):
         self.option.setGeometry(40,474,527,44);self.state=0;self.next.setText('检查安装位置   →');self.next.show()
-        for w in (self.path,self.note,self.pick,self.exe,self.option):w.show()
+        for w in (self.path,self.note,self.pick,self.exe,self.game,self.option):w.show()
         self.option.setChecked(False);self.option.setText('恢复安装前的字幕版本（仅回退时勾选）')
         self.prev.hide();self.detail.hide()
-        self.head.setText('选择启动器所在的文件夹')
-        self.note.setText('先退出游戏和启动器。选到启动器所在的文件夹即可，我们会自动查找 bin。')
-        self.tip.setText('找不到文件夹？右键桌面的启动器快捷方式，点击「打开文件所在的位置」。')
+        self.head.setText('选择启动器或游戏本体')
+        self.note.setText('先退出游戏和启动器。选择程序或文件夹，安装器会自动查找游戏，无需 bin 文件夹。')
+        self.tip.setText('启动器与游戏分开存放？点击「选择游戏本体」，找到 game_scarlett_master.exe。')
     def advance(self):
         if self.state==3:self.close();return
         j=self.job
         if self.state==0:
             try:
-                j.d=resolve(self.path.text())
+                j.d=resolve(self.path.text(),self.choose_game)
                 for x in ['plugins','plugins/locales','profiles']:core.safe(j.d/x)
                 j.old=core.previous(j.d);j.back=self.option.isChecked()
                 if j.back and (j.old!='ViceWave' or not (j.d/'plugins/ViceWave/installed-681.txt').is_file()):raise ValueError('未找到本安装器安装的版本。正常安装请取消下方勾选。')
                 j.changes,txt=([],'将还原本次安装前的字幕状态，保留共享的 VISE。') if j.back else core.identify(j.d)
             except Exception as e:self.tip.setText(str(e));return
             self.head.setText('确认恢复' if j.back else '确认安装位置与组件')
-            for w in (self.note,self.path,self.exe,self.pick,self.option):w.hide()
+            for w in (self.note,self.path,self.exe,self.game,self.pick,self.option):w.hide()
             self.detail.setText(str(j.d)+'\n\n'+txt);self.detail.show()
             self.prev.show();self.state=1
             if j.changes:

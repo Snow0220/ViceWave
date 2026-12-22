@@ -4,11 +4,11 @@
 
 **听清街头对白，跟上电台歌词，看懂警方掌握的线索。**
 
-[![3.0 Beta 2 R1](https://img.shields.io/badge/3.0_Beta_2_R1-公开测试-ffabd1?style=flat-square&labelColor=20283c)](https://github.com/Snow0220/ViceWave/releases/tag/v3.0.0-beta.2.1) [![Windows x64](https://img.shields.io/badge/Windows-x64-9fceff?style=flat-square&labelColor=20283c)](https://github.com/Snow0220/ViceWave/releases/tag/v3.0.0-beta.2.1) [![VISE](https://img.shields.io/badge/VISE-0.9.0-85efdb?style=flat-square&labelColor=20283c)](https://github.com/letilav0/VISE/releases/tag/v0.9.0)
+[![3.0 Beta 2 R2](https://img.shields.io/badge/3.0_Beta_2_R2-公开测试-ffabd1?style=flat-square&labelColor=20283c)](https://github.com/Snow0220/ViceWave/releases/tag/v3.0.0-beta.2.2) [![Windows x64](https://img.shields.io/badge/Windows-x64-9fceff?style=flat-square&labelColor=20283c)](https://github.com/Snow0220/ViceWave/releases/tag/v3.0.0-beta.2.2) [![VISE](https://img.shields.io/badge/VISE-0.9.0-85efdb?style=flat-square&labelColor=20283c)](https://github.com/letilav0/VISE/releases/tag/v0.9.0)
 
-**[下载 3.0 Beta 2 R1 · Windows 完整包](https://github.com/Snow0220/ViceWave/releases/download/v3.0.0-beta.2.1/ViceWave-3.0-Beta2-R1-Windows-x64.zip)**　·　[源码包](https://github.com/Snow0220/ViceWave/releases/download/v3.0.0-beta.2.1/ViceWave-3.0-Beta2-R1-Source.zip)　·　[2.1 正式版](https://github.com/Snow0220/ViceWave/releases/tag/v2.1)　·　[更新说明](https://github.com/Snow0220/ViceWave/releases/tag/v3.0.0-beta.2.1)　·　[反馈问题](https://github.com/Snow0220/ViceWave/issues)
+**[下载 3.0 Beta 2 R2 · Windows 完整包](https://github.com/Snow0220/ViceWave/releases/download/v3.0.0-beta.2.2/ViceWave-3.0-Beta2-R2-Windows-x64.zip)**　·　[源码包](https://github.com/Snow0220/ViceWave/releases/download/v3.0.0-beta.2.2/ViceWave-3.0-Beta2-R2-Source.zip)　·　[2.1 正式版](https://github.com/Snow0220/ViceWave/releases/tag/v2.1)　·　[更新说明](https://github.com/Snow0220/ViceWave/releases/tag/v3.0.0-beta.2.2)　·　[反馈问题](https://github.com/Snow0220/ViceWave/issues)
 
-**本版新增**　路人字幕距离可调 · 管理器支持在线更新
+**本版修复**　减少附近音响的歌词闪烁，改善 DJ 插话字幕。R1 用户可在管理器内在线更新。
 
 </div>
 
@@ -39,7 +39,7 @@
 
 适用于 **Windows x64 · 游戏 1.0.2.1 · .NET Framework 4.8**。3.0 完整包已包含字幕运行库，无需另外安装 Python 或 Qt。
 
-1. **下载并完整解压** [Windows 玩家包](https://github.com/Snow0220/ViceWave/releases/download/v3.0.0-beta.2.1/ViceWave-3.0-Beta2-R1-Windows-x64.zip)，先退出游戏和启动器。请将压缩包解压到独立文件夹。
+1. **下载并完整解压** [Windows 玩家包](https://github.com/Snow0220/ViceWave/releases/download/v3.0.0-beta.2.2/ViceWave-3.0-Beta2-R2-Windows-x64.zip)，先退出游戏和启动器。请将压缩包解压到独立文件夹。
 2. **检查 VISE。** 已装且可用就跳过。没有安装时，参照包内《VISE安装教程》自行安装随附的 [VISE 0.9.0 官方包](https://github.com/letilav0/VISE/releases/tag/v0.9.0)。罪城声浪只检测前置，不会替换 VISE 或其他模组。
 3. **运行 `罪城声浪.exe`**，选择平时使用的启动器 EXE 或其所在文件夹。安装器会检查所选目录及其 `bin` 子目录。VODKA 用户可以直接选 `vodka.exe`。请勿选择游戏本体目录。
 4. 核对目标和变更清单，确认安装。用原启动器进游戏，按 **F1** 打开 HUD 设置。
@@ -90,9 +90,9 @@
 
 ## 源码与致谢
 
-**[3.0 Beta 2 R1 对应源码与构建说明](https://github.com/Snow0220/ViceWave/releases/download/v3.0.0-beta.2.1/ViceWave-3.0-Beta2-R1-Source.zip)** · [SHA-256 校验](https://github.com/Snow0220/ViceWave/releases/download/v3.0.0-beta.2.1/SHA256SUMS.txt) · [GPL-3.0](LICENSE) · [上游声明](mod/overlay/GameSub-NOTICE.md)
+**[3.0 Beta 2 R2 对应源码与构建说明](https://github.com/Snow0220/ViceWave/releases/download/v3.0.0-beta.2.2/ViceWave-3.0-Beta2-R2-Source.zip)** · [SHA-256 校验](https://github.com/Snow0220/ViceWave/releases/download/v3.0.0-beta.2.2/SHA256SUMS.txt) · [GPL-3.0](LICENSE) · [上游声明](mod/overlay/GameSub-NOTICE.md)
 
-3.0 测试版的完整源码与安装资源在上方独立源码包中。仓库主分支仍保留早期实现，GitHub 自动生成的 Source code 是该分支的标签快照。
+轻量源码包包含代码和构建说明。重建安装器还需要本版 Windows 完整包，运行源码包内的 `tools/restore_content.py` 即可离线恢复安装资源。仓库主分支仍保留早期实现，GitHub 自动生成的 Source code 是该分支的标签快照。
 
 感谢 [VISE](https://github.com/letilav0/VISE)、[GameSub 与 LocalizationPlus](https://github.com/liusihang/Veyra-LocalizationPlus)、[GTAVI 简繁字幕项目](https://github.com/liusihang/GTAVI-LocalizationPlus-Translations)、[GTA VI Rich Presence](https://github.com/michaelpopi1/GTA-VI-Rich-Presence) 和所有参与测试的玩家。
 

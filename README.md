@@ -4,11 +4,11 @@
 
 **听清街头对白，跟上电台歌词，看懂警方掌握的线索。**
 
-[![3.2.3](https://img.shields.io/badge/3.2.3-正式版-ffabd1?style=flat-square&labelColor=20283c)](https://github.com/Snow0220/ViceWave/releases/tag/v3.2.3) ![Windows x64](https://img.shields.io/badge/Windows-x64-9fceff?style=flat-square&labelColor=20283c) ![独立版](https://img.shields.io/badge/独立版-无需_VISE-85efdb?style=flat-square&labelColor=20283c)
+[![3.2.4](https://img.shields.io/badge/3.2.4-正式版-ffabd1?style=flat-square&labelColor=20283c)](https://github.com/Snow0220/ViceWave/releases/tag/v3.2.4) ![Windows x64](https://img.shields.io/badge/Windows-x64-9fceff?style=flat-square&labelColor=20283c) ![独立版](https://img.shields.io/badge/独立版-无需_VISE-85efdb?style=flat-square&labelColor=20283c)
 
-**[下载 3.2.3 · Windows 完整包](https://github.com/Snow0220/ViceWave/releases/download/v3.2.3/ViceWave-3.2.3-Windows-x64.zip)**　·　[更新说明](https://github.com/Snow0220/ViceWave/releases/tag/v3.2.3)　·　[安装与升级](native323/INSTALL.md)　·　[源码包](https://github.com/Snow0220/ViceWave/releases/download/v3.2.3/ViceWave-3.2.3-Source.zip)　·　[反馈问题](https://github.com/Snow0220/ViceWave/issues)
+**[下载 3.2.4 · Windows 完整包](https://github.com/Snow0220/ViceWave/releases/download/v3.2.4/ViceWave-3.2.4-Windows-x64.zip)**　·　[更新说明](https://github.com/Snow0220/ViceWave/releases/tag/v3.2.4)　·　[安装与升级](native324/INSTALL.md)　·　[源码包](https://github.com/Snow0220/ViceWave/releases/download/v3.2.4/ViceWave-3.2.4-Source.zip)　·　[反馈问题](https://github.com/Snow0220/ViceWave/issues)
 
-**本版更新**　修复皆您电台和全球 FM 长混音的曲目信息显示，改善 DJ、广告与歌词同时播放时的字幕显示。部分混音只有歌名和歌手。
+**本版更新**　修复警方调度、警员和空中支援对白缺失。安装器新增 [@Snow0220](https://github.com/Snow0220) 和反馈入口。警情对白已通过离线测试，欢迎[反馈实机表现](https://github.com/Snow0220/ViceWave/issues)。
 
 </div>
 
@@ -45,7 +45,7 @@
 
 **已有 3.2.x 独立版**　可在管理器中检查更新，再对原目录执行检查与修复，保留个人设置。在线检查失败时可下载完整包。
 
-**仍在使用 2.x 或 3.0 Beta**　请下载完整包。先停用启动器内置的旧版 ViceWave，再按提示卸载旧组件。旧版设置不迁移。其他模组需要 VISE 时请保留它。[查看详细说明](native323/INSTALL.md)
+**仍在使用 2.x 或 3.0 Beta**　请下载完整包。先停用启动器内置的旧版 ViceWave，再按提示卸载旧组件。旧版设置不迁移。其他模组需要 VISE 时请保留它。[查看详细说明](native324/INSTALL.md)
 
 ## 进游戏后怎么调？
 
@@ -70,9 +70,9 @@
 
 ## 源码与致谢
 
-[3.2.3 独立版源码与构建说明](native323/) · [SHA-256 校验](https://github.com/Snow0220/ViceWave/releases/download/v3.2.3/SHA256SUMS.txt) · [GPL-3.0](LICENSE) · [上游声明](mod/overlay/GameSub-NOTICE.md)
+[3.2.4 独立版源码与构建说明](native324/) · [SHA-256 校验](https://github.com/Snow0220/ViceWave/releases/download/v3.2.4/SHA256SUMS.txt) · [GPL-3.0](LICENSE) · [上游声明](mod/overlay/GameSub-NOTICE.md)
 
-当前代码在 `native323/`，根目录的 `mod/` 和 `installer/` 保留早期实现。轻量源码包不含大型资源，重建管理器时请配合同版 Windows 完整包使用。长混音时间标记的解析参考了 [RadioSimulator](https://github.com/CherryXIV/GTA-VI-RadioSimulator)。
+当前代码在 `native324/`，根目录的 `mod/` 和 `installer/` 保留早期实现。轻量源码包不含大型资源，重建管理器时请配合同版 Windows 完整包使用。长混音时间标记的解析参考了 [RadioSimulator](https://github.com/CherryXIV/GTA-VI-RadioSimulator)。
 
 感谢 [VISE](https://github.com/letilav0/VISE)、[GameSub 与 LocalizationPlus](https://github.com/liusihang/Veyra-LocalizationPlus)、[GTAVI 简繁字幕项目](https://github.com/liusihang/GTAVI-LocalizationPlus-Translations)、[GTA VI Rich Presence](https://github.com/michaelpopi1/GTA-VI-Rich-Presence) 和所有参与测试的玩家。
 

@@ -7,7 +7,7 @@ using System.Security.Cryptography;
 // Called inside the installer transaction, after the new payload has been verified.
 // The caller owns the runtime root, reports the backup path and commits or rolls back.
 internal static class LegacyRemoval {
-    internal const string Product = "ViceWave · 罪城声浪 v3.2.3 正式版";
+    internal const string Product = "ViceWave · 罪城声浪 v3.2.4 正式版";
     static readonly string[] Known = {
         "F5D1BC2F4DE001BEFB773F8E204C921E896CBC110B2DF8E8BE9147FB94D551DE",
         "6F12A63F23D9E153768741B54EC64F211E6CD6340E4EFAC7F906D116393196A6",

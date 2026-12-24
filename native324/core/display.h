@@ -37,6 +37,7 @@ static void display_config(Display *d){
     ch=d->layout.channels+DISPATCHES;
     d->police=global&&ch->enabled&&ch->opacity;
     d->enabled=global;
+    calls_config(settings);
 }
 static void display_init(Display *d,const wchar_t *catalog_path){
     if(wcslen(catalog_path)>950)return;
@@ -44,7 +45,7 @@ static void display_init(Display *d,const wchar_t *catalog_path){
     wcscpy(settings,catalog_path);
     wchar_t *sep=wcsrchr(settings,L'\\');if(!sep)return;
     sep[1]=0;wcscpy(d->dir,settings);wcscat(d->dir,L"Overlay68");
-    wcscat(settings,L"settings.ini");
+    wcscat(settings,L"police.vspd");police_open(settings);wcscpy(settings+1+(sep-settings),L"settings.ini");
     wcscpy(d->settings,settings);
     display_config(d);
 }
@@ -141,6 +142,7 @@ static void publish(Display *d,HWND target,Library *lib,U id,U ms){
     else {memset(p->present,0,sizeof p->present);d->last_track=0;memset(p->keys,0,sizeof p->keys);}
     bc_packet(p,&d->layout,route==1);
     fill_card(p,&d->layout,route==1&&d->police&&card_visible());
+    calls_packet(p,route==1&&d->police&&card_visible()&&d->layout.radio_enabled&&d->layout.radio_opacity);
     speech_packet(p,&d->layout,route==1);
     if(route==2)editor_packet(p,target);
     InterlockedIncrement(&p->seq);
@@ -155,15 +157,17 @@ static bool warm_eligible(const Display *d,bool focus,bool catalog,Clock c){
 }
 static void display_step(Display *d,Library *lib,U id,int ms,bool other,Clock c,P base,U station){
     probe=(Probe){0};
-    if(!d->enabled){bc_poll(0,NULL,0,0,0);return;}
-    if(other){bc_poll(0,NULL,0,0,0);edit.view.open=false;speech_finish(c.ms,0);if(d->p)display_close(d);return;}
+    if(!d->enabled){calls_begin(false);bc_poll(0,NULL,0,0,0);return;}
+    if(other){calls_begin(false);bc_poll(0,NULL,0,0,0);edit.view.open=false;speech_finish(c.ms,0);if(d->p)display_close(d);return;}
     ULONGLONG now=GetTickCount64();
     if(d->process&&WaitForSingleObject(d->process,0)!=WAIT_TIMEOUT)display_retry(d,ERROR_PROCESS_ABORTED);
     HWND w=GetForegroundWindow();DWORD owner=0;
     if(w)GetWindowThreadProcessId(w,&owner);
     bool focus=w&&owner==GetCurrentProcessId()&&!IsIconic(w);
     Channel *cast=d->layout.channels+BROADCAST;
+    calls_begin(focus&&!edit.view.open&&d->police&&card_visible()&&d->layout.radio_enabled&&d->layout.radio_opacity);
     bc_poll(base,lib?&lib->catalog:NULL,focus&&cast->enabled&&cast->opacity&&!edit.view.open?station:0,now,d->delay);
+    calls_finish(now);
     if(d->ambient&&focus&&lib&&lib->catalog.view)
         nearby(base,&lib->catalog,c.ms,d->layout.dialogue_meters,d->voices);
     speech_finish(c.ms,d->delay);

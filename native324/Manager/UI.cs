@@ -21,6 +21,12 @@ sealed partial class Manager {
   T Get<T>(string id) where T:class {return (T)w.FindName(id);}
   TextBlock T(string id){return Get<TextBlock>(id);}
   void Safe(Action a){try{a();}catch(Exception e){MessageBox.Show(w,e.Message,"ViceWave");}}
+  const string AuthorUrl="https://github.com/Snow0220";
+  const string ProjectUrl=AuthorUrl+"/ViceWave";
+  static void OpenGitHub(string url){
+   if(url!=AuthorUrl && url!=ProjectUrl && url!=ProjectUrl+"/issues")throw new InvalidOperationException();
+   Process.Start(new ProcessStartInfo(url){UseShellExecute=true});
+  }
   void Bind(string id,Action a){Get<Button>(id).Click+=delegate{Safe(a);};}
   static Brush Ink(string s){return (Brush)new BrushConverter().ConvertFromString(s);}
   static Stream Resource(string id){return typeof(Manager).Assembly.GetManifestResourceStream(id);}
@@ -35,7 +41,7 @@ sealed partial class Manager {
    body=Get<StackPanel>("Body");drawer=Get<Border>("Drawer");drawer.RenderTransform=new TranslateTransform(415,0);shade=Get<Border>("Shade");
    first=Get<Button>("Primary");second=Get<Button>("Secondary");
    Bind("Primary",()=>left());Bind("Secondary",()=>right());Bind("Select",Pick);
-   Bind("Exit",w.Close);Bind("Mini",()=>w.WindowState=WindowState.Minimized);
+   Bind("GitHubProject",()=>OpenGitHub(ProjectUrl));Bind("Exit",w.Close);Bind("Mini",()=>w.WindowState=WindowState.Minimized);
    Bind("Updates",()=>{if(!checkedOnce&&!checking)Poll(true);else Updates();});Bind("More",More);Bind("Prefs",Settings);Bind("Dismiss",Close);
    Get<Grid>("TitleBar").MouseLeftButtonDown+=(o,e)=>{if(e.ButtonState==MouseButtonState.Pressed)w.DragMove();};
    shade.MouseLeftButtonDown+=delegate{Close();};
@@ -54,7 +60,10 @@ sealed partial class Manager {
    Home();
    w.Loaded+=async delegate{
     if(test){
-     try{foreach(Action page in new Action[]{Pick,Settings,More,Dependencies,Diagnosis,Details,Updates}){
+     try{w.UpdateLayout();var link=Get<Button>("GitHubProject");
+     if(link.ActualWidth<100||link.TranslatePoint(new Point(0,0),w).X<300||link.ToolTip.ToString()!=ProjectUrl)throw new Exception("GitHub link layout");
+     Console.WriteLine("PASS GitHub link "+link.ToolTip+" width="+link.ActualWidth);
+     foreach(Action page in new Action[]{Pick,Settings,More,Dependencies,Diagnosis,Details,Updates}){
       page();await Task.Delay(260);Require(drawer.IsVisible&&body.Children.Count>0,"drawer");Close();await Task.Delay(240);Require(!drawer.IsVisible,"close");}
       string temp=TestRoot();
       try{
@@ -68,7 +77,7 @@ sealed partial class Manager {
        plan=Decide(temp,false);report=Scan(temp,false);Home();
        Require(T("HostName").Text=="DUSK"&&!plan.third&&T("Heading").Text!="第三方启动器","DUSK screen");
       }finally{root="";plan=null;report=null;Directory.Delete(temp,true);}
-      release=new Release{version="3.2.3",size=213000000,notes="界面测试",bytes=11111,delta=true};
+      release=new Release{version="3.2.4",size=213000000,notes="界面测试",bytes=11111,delta=true};
       Updates();Require(body.Children.Count>=7,"update preview");release=null;
       ConflictPage("示例目录",new Conflict("plugins/ViceWave/Overlay68/Panel66.qml"));Require(body.Children.Count>=8,"conflict");
       var demo=new Record{path="sample",label="修复字幕",stamp="2026-12-21 11:00:00",count=2,locked=false};
@@ -161,7 +170,7 @@ sealed partial class Manager {
    else if(root=="")Card("\uE8B7","选择启动器目录",error!=""?error:"请选择启动器运行目录。也可选择 mod 或 mods。","选择目录",Pick,"",null);
    else if(report==null)Card("\uE9D9","检查字幕文件",error==""?"已记住上次选择的启动器。":"未能读取目录，请检查权限或更换目录。","开始检查",ScanNow,"",null);
    else if(plan==null)Card("\uE7BA","暂不能安装","目录或已有组件需要确认，未做修改。","查看原因",Reason,"重新检查",ScanNow,true);
-   else if(plan.reset)Card("\uE7BA",plan.legacy?"检测到旧版字幕":"发现已有配置","安装 v3.2.3 将先备份旧文件，使用默认配置。","查看全新安装方案",Confirm,"运行诊断",Diagnosis,true);
+   else if(plan.reset)Card("\uE7BA",plan.legacy?"检测到旧版字幕":"发现已有配置","安装 v3.2.4 将先备份旧文件，使用默认配置。","查看全新安装方案",Confirm,"运行诊断",Diagnosis,true);
    else if(plan.has&&!plan.changes.Any(x=>!LicenseFile(x)))
     Card("\uE73E","字幕已安装",plan.third?"第三方启动器未验证，游戏内加载待确认。":"字幕文件完整。游戏内加载待验证。","重新检查",ScanNow,"运行诊断",Diagnosis);
    else if(plan.third)Card("\uE7BA","第三方启动器",plan.mode,"查看字幕方案",Confirm,"运行诊断",Diagnosis,true);
@@ -253,7 +262,7 @@ sealed partial class Manager {
    Open("更多选项");MenuRow("\uE946","原生模组与 VISE",Dependencies);MenuRow("\uE72C","重新检查",()=>{Close();if(root=="")Pick();else ScanNow();});MenuRow("\uE9D9","运行诊断",Diagnosis);
    MenuRow("\uE90F","修复字幕",()=>Preview("修复字幕"));MenuRow("\uE81C","历史备份",History);MenuRow("\uE777","重置字幕与配置",ResetPage);
    MenuRow("\uE74D","卸载字幕",()=>Preview("卸载字幕"));
-   MenuRow("\uE946","关于罪城声浪",()=>{Open("关于");Note("ViceWave · 罪城声浪 v3.2.3 正式版");Note("简繁字幕已包含在安装器内。游戏内默认按 F1 打开设置，F2 查看帮助。");Note("独立版无需 VISE。支持识别 DUSK、VODKA 和 GTA6lmb，实际加载取决于启动器的原生模组功能。");});
+   MenuRow("\uE946","关于罪城声浪",()=>{Open("关于");Note("ViceWave · 罪城声浪 v3.2.4 正式版");Item("作者  @Snow0220  ↗",()=>OpenGitHub(AuthorUrl));Item("项目主页  github.com/Snow0220/ViceWave  ↗",()=>OpenGitHub(ProjectUrl));Item("反馈问题  ↗",()=>OpenGitHub(ProjectUrl+"/issues"));Note("简繁字幕已包含在安装器内。游戏内默认按 F1 打开设置，F2 查看帮助。");Note("独立版无需 VISE。支持识别 DUSK、VODKA 和 GTA6lmb，实际加载取决于启动器的原生模组功能。");});
   }
   void DiagnosticRow(string key,string value,string color){
    var line=new DockPanel{Margin=new Thickness(2,12,10,12)};
@@ -278,7 +287,7 @@ sealed partial class Manager {
   void Logs(){var d=new Microsoft.Win32.OpenFileDialog{Filter="日志|*.log;*.txt"};if(d.ShowDialog(w)==true){log=ReadLog(d.FileName);Diagnosis();}}
   void Export(){var d=new Microsoft.Win32.SaveFileDialog{FileName="ViceWave-"+DateTime.Now.ToString("yyyyMMdd-HHmmss")+".txt",Filter="本地报告|*.txt"};
    if(d.ShowDialog(w)==true){using(var f=new StreamWriter(new FileStream(d.FileName,FileMode.CreateNew,FileAccess.Write))) {
-    f.WriteLine("ViceWave v3.2.3 · 游戏内显示未验证");f.WriteLine(Known(root)?"启动器已识别":"第三方启动器 · 兼容性未验证");f.WriteLine("独立版无需 VISE，游戏内加载待验证。");f.WriteLine(report.Overview);f.WriteLine(report.Summary);foreach(var r in report.Rows)f.WriteLine(r.Name+"  "+r.State);f.WriteLine(log);}
+    f.WriteLine("ViceWave v3.2.4 · 游戏内显示未验证");f.WriteLine(Known(root)?"启动器已识别":"第三方启动器 · 兼容性未验证");f.WriteLine("独立版无需 VISE，游戏内加载待验证。");f.WriteLine(report.Overview);f.WriteLine(report.Summary);foreach(var r in report.Rows)f.WriteLine(r.Name+"  "+r.State);f.WriteLine(log);}
     Note("报告已保存，未上传。");}}
   CheckBox Switch(string title,bool on,Action<bool> set){
    var c=new CheckBox{Content=title,IsChecked=on};bool changing=false;RoutedEventHandler update=delegate{if(changing)return;try{set(c.IsChecked==true);}catch(Exception e){changing=true;c.IsChecked=!c.IsChecked;changing=false;MessageBox.Show(w,e.Message);}};c.Checked+=update;c.Unchecked+=update;body.Children.Add(c);return c;

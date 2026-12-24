@@ -59,7 +59,7 @@ sealed partial class Manager {
    else if(release!=null){
     var r=release;
     Note(prepared==""?"发现新版本":"新版已下载 · 校验通过",mint);
-    DiagnosticRow("当前安装器","v3.2.3",mint);DiagnosticRow("目标版本",VersionLabel(r.version),mint);
+    DiagnosticRow("当前安装器","v3.2.4",mint);DiagnosticRow("目标版本",VersionLabel(r.version),mint);
     if(r.delta)DiagnosticRow("增量下载",MB(r.bytes),mint);DiagnosticRow("完整包",MB(r.size),"#CECEE3");
     Note("更新内容");Note(r.notes);
     if(prepared==""){
@@ -73,7 +73,7 @@ sealed partial class Manager {
     }
     Item("稍后再说",Close);Item("重新检查",()=>Poll(true));return;
    }else if(checkedOnce)Note("已是最新版本",mint);
-   Note("当前版本    v3.2.3");
+   Note("当前版本    v3.2.4");
    Accent("检查更新",()=>Poll(true));
    Item("返回首页",Close);
   }

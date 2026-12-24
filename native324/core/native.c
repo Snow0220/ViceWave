@@ -72,7 +72,7 @@ static DWORD WINAPI collect(void *arg){
     HANDLE file=logfile(L"native15_4",session);if(file==INVALID_HANDLE_VALUE)return 1;
     HANDLE law=INVALID_HANDLE_VALUE;
     Library *lib=NULL;
-    if(!line(file,"wall_ms,status,game_ms,frame,source,station,retune,track_candidate,sample_us,vise_loaded,vicehook_loaded,detail,station_align4,items,kind,state,track_align4,selected_track,selection,track_ms,clock_source,lyric_status,cue_index,cue_start,cue_end,child,route,ack,attempts,display_error,radio_active,preloaded,launch_ms,first_publish,first_ack,heartbeat_age,max_beat_gap,receiver_active,power_mode,vehicle_power,override_on,power_reason,npc_stage,npc_total,npc_valid,npc_nearby,npc_owner,npc_component,npc_objects,npc_playing,npc_keys,npc_hits,npc_visible,card_on,bc_status,bc_mixed,bc_hits,bc_confirmed,bc_stream,bc_ms,bc_decodes,bc_visible_samples,bc_sent,mix_marker,display_track,display_ms\r\n"))goto done;
+    if(!line(file,"wall_ms,status,game_ms,frame,source,station,retune,track_candidate,sample_us,vise_loaded,vicehook_loaded,detail,station_align4,items,kind,state,track_align4,selected_track,selection,track_ms,clock_source,lyric_status,cue_index,cue_start,cue_end,child,route,ack,attempts,display_error,radio_active,preloaded,launch_ms,first_publish,first_ack,heartbeat_age,max_beat_gap,receiver_active,power_mode,vehicle_power,override_on,power_reason,npc_stage,npc_total,npc_valid,npc_nearby,npc_owner,npc_component,npc_objects,npc_playing,npc_keys,npc_hits,npc_visible,card_on,bc_status,bc_mixed,bc_hits,bc_confirmed,bc_stream,bc_ms,bc_decodes,bc_visible_samples,bc_sent,mix_marker,display_track,display_ms,dispatch_hits,dispatch_visible\r\n"))goto done;
     P base=0;
     for(int i=0;i<30&&!base;i++){
         Sleep(i<5?1000:4000);
@@ -122,11 +122,11 @@ static DWORD WINAPI collect(void *arg){
         }
         display_step(&display,lib,powered?segment.key:0,segment.ms,duplicate,c,base,ok&&powered&&!r.tuning?r.station:0);
         QueryPerformanceCounter(&end);
-        DWORD delay=display.enabled&&powered&&(selected.track||bc.station)&&!duplicate?64:(display.ambient&&probe.stage>=6?90:250);
+        DWORD delay=display.enabled&&((powered&&(selected.track||bc.station))||dispatch.enabled)&&!duplicate?64:(display.ambient&&probe.stage>=6?90:250);
         if(now<log_at||logged>=43200){wait_controls(&display,delay,duplicate);continue;}
         log_at=now+240;logged++;
         char buf[768];
-        int len=snprintf(buf,sizeof buf,"%llu,%s,%u,%u,%d,%u,%d,%u,%lld,%d,%d,%s,%u,%u,%u,%u,%u,%u,%s,%d,%s,%s,%d,%u,%u,%lu,%lu,%ld,%lu,%lu,%d,%d,%lu,%lu,%lu,%lu,%llu,%d,%d,%d,%d,%s,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%d,%s,%u,%u,%u,%u,%u,%u,%u,%d,%u,%u,%d\r\n",
+        int len=snprintf(buf,sizeof buf,"%llu,%s,%u,%u,%d,%u,%d,%u,%lld,%d,%d,%s,%u,%u,%u,%u,%u,%u,%s,%d,%s,%s,%d,%u,%u,%lu,%lu,%ld,%lu,%lu,%d,%d,%lu,%lu,%lu,%lu,%llu,%d,%d,%d,%d,%s,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%d,%s,%u,%u,%u,%u,%u,%u,%u,%d,%u,%u,%d,%u,%u\r\n",
             now,ok?"station":"clock",c.ms,c.frames,r.source,r.station,r.tuning,r.track,
             (end.QuadPart-start.QuadPart)*1000000LL/hz.QuadPart,
             vise,vicehook,r.detail,r.align,r.items,r.kind,r.state,r.track_align,selected.track,selected.reason,
@@ -135,12 +135,12 @@ static DWORD WINAPI collect(void *arg){
             display.last_heartbeat?GetTickCount()-display.last_heartbeat:0UL,display.beat_gap,power.active,power.mode,power.vehicle,power.override_on,power.reason,
             probe.stage,probe.total,probe.valid,probe.nearby,probe.owner,probe.component,probe.objects,probe.playing,probe.keys,probe.hits,probe.visible,display.p&&display.p->police[5]!=0,
             bc.why?bc.why:"off",bc.mixed,bc.hits,bc.confirmed,bc.stream,bc.pos,bc.count,bc.draws,
-            display.p&&display.last_route==1&&display.p->present[0],segment.marker,segment.key,segment.ms);
+            display.p&&display.last_route==1&&display.p->present[0],segment.marker,segment.key,segment.ms,dispatch.hits,dispatch.shown);
         if(len<=0||(size_t)len>=sizeof buf||!line(file,buf))logged=43200;
         wait_controls(&display,delay,duplicate);
     }
 done:if(law!=INVALID_HANDLE_VALUE)CloseHandle(law);
-    display_close(&display);if(lib){catalog_close(&lib->catalog);HeapFree(GetProcessHeap(),0,lib);}
+    display_close(&display);police_close();if(lib){catalog_close(&lib->catalog);HeapFree(GetProcessHeap(),0,lib);}
     CloseHandle(file);return 0;
 }
 #ifndef VW_TEST

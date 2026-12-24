@@ -12,6 +12,12 @@
 
 </div>
 
+## 功能展示与安装教程
+
+https://github.com/user-attachments/assets/040323d6-a43c-4fe7-a17d-7d2a85b4dcd3
+
+**00:00** 路人对白、电台歌词与警情卡　·　**00:25** 下载与安装　·　**00:59** F1 设置
+
 <p align="center"><img src="https://github.com/user-attachments/assets/4758e418-9a40-4338-904f-9e6ee57663d5" width="48%" alt="警情卡按嫌犯分别显示外貌、上衣和下装">&nbsp;<img src="https://github.com/user-attachments/assets/c8438152-c790-4db1-84ef-f565416bfd7b" width="48%" alt="右侧双语歌词与对称频谱"></p>
 
 <p align="center"><sub>双人警情卡　·　右侧双语歌词与对称频谱　｜　均为 3.0 界面示例</sub></p>

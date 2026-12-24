@@ -1,0 +1,411 @@
+MIT License
+
+Copyright (c) 2026 NotHGM
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+# Third-party data licenses
+
+Parts of `data/community/` and `data/radio/` are merged from these MIT-licensed repositories. Their licenses ask that
+the copyright notice and license text travel with the data, so they are reproduced here.
+
+## asm512/gta6-name-recovery
+
+Used in: data/community (asm512)
+
+```
+MIT License
+
+Copyright (c) 2026 asm512
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+## lynxnathan/rage-tools-vi
+
+Used in: data/community (lynxnathan)
+
+```
+MIT License
+
+Copyright (c) 2026 lynxnathan
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+## tarekmania/gta6-namehash
+
+Used in: data/community (tarekmania), from dictionary.json as downloaded on 24 November 2026 (unchanged since). Its
+confirmed layer from 28 November is built partly from SixNG, which is GPL-3.0, so it goes in data/community-gpl/.
+
+```
+MIT License
+
+Copyright (c) 2026 the gta6-namehash contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+## ahmed605/GTA6-StringsDatabase
+
+Used in: data/community (ahmed605): ArchiveItems.txt as of commit 4f50636 (25 November 2026, before OpenVI-CE's list
+was published), and from commit 256bb4d only the names OpenVI-CE's list doesn't have.
+
+```
+MIT License
+
+Copyright (c) 2026 Ahmed Walid
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+## HolyRoses/gta6-explorer
+
+Used in: data/community, data/radio
+
+```
+MIT License
+
+Copyright (c) 2026 HolyRoses
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+## openragee/openrage
+
+Used in: data/community (openrage), from commit ed23d52 (first merged from 33c0fcc): the GTA VI archive entry names in
+assets/gta6_names/vocabulary.txt; from commit 276a2c8 (first merged from 95131cf): the script field, method, program and type
+names and the script strings in assets/gta6_script_names (names-*.tsv; each row is checked against its hash); and from commits 1a37ec0, 2362bc1 and 9c955cc: the field names of the settings save
+(KNOWN_SETTINGS_FIELD_NAMES in crates/io/or-io/src/gta6/save.rs); and from commit 17dee10 (the repository is now
+ragetools/openrage): the PSO and meta parser names in crates/io/or-io/data/gta6_parser_names.txt. From the vocabulary
+and the script name tables, which its own notice says draw on OpenVI-CE's list, only the names OpenVI-CE's list doesn't
+have are used (since 6 December 2026). And data/natives
+(openrage), from commit 04612a7: assets/gta6_script_names/natives-gta6-merged.json (names and namespaces only; the
+parameter types it takes from modpapi/scripthook-vi under CC BY 4.0 are not used here).
+
+```
+MIT License
+
+Copyright (c) 2026 OpenRage contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+## rpfexplorer/ViceViewerVI
+
+Used in: data/community (viceviewervi): src/names.txt.gz as published on 27 November 2026, each name and its stem, but
+only its own rows (strings of the game's executables, parser names, decoded entries): not the rows it marks "Xbox file
+list (OpenVI-CE)", which are OpenVI-CE's list (removed 6 December 2026).
+
+```
+MIT License
+
+Copyright (c) 2026 rpfexplorer
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+## RAGEngineer/GTAVI-Native-Database
+
+Used in: data/natives (ragengineer), from commit c8d9fc7: natives.json (native names by namespace; a namespace is
+kept only for natives that have none from the other sources).
+
+```
+MIT License
+
+Copyright (c) 2026 RAGEngineer & Contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+## CherryXIV/GTA-VI-RadioSimulator
+
+Used in: data/community (radiosim), from commit a75cf4d (RadioSim/Game/GameIndex.cs): the radio track category names
+(`radio_track_category_*`), the DJ speech category names (`dj_speech_category_*`) and one hidden station label, names
+only. The same names are in its port revunix/6Radio (MIT), where they were found.
+
+```
+MIT License
+
+Copyright (c) 2026 CherryXIV
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+## 0x000NULL/vicerpf
+
+Used in: data/community (vicerpf), from commit 15c4319: two archive names in its source that the archive TOC confirms
+(names only).
+
+```
+MIT License
+
+Copyright (c) 2026 Ethan Aldrich
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+# Credits without a license text
+
+## TwistIt research (someasshole)
+
+Used in: data/community (twistit), data/save: 634 names from TwistIt's research handoff of 5 December 2026 (stat,
+garment, vehicle part and property names), each checked by joaat against its hash. Credit: **someasshole**, the name its
+author asked for.
+
+# Sources published without a license
+
+These repositories publish no license, so there is no license text to reproduce and the MIT license of this
+repository does not cover what comes from them. Only names, hashes and the tables below are used, each marked with its
+source. If you wrote one of them and want it removed or credited differently, open an issue.
+
+## DurtyFree/gta-vi-data-dumps
+
+Used in: data/community (durtyfree), data/game/game_data.tsv. Taken from commit d8c6bc8
+(https://github.com/DurtyFree/gta-vi-data-dumps): the names and hashes in its metadata tables (peds, vehicles, weapons,
+ammo, pickups, animal tunings, ped capsules and navigation, doors, vehicle colours and plates, weapon accuracies and
+damage modifiers, enums, anim dictionaries), and its two model name lists, DrawableList.ini and FragmentList.ini
+(210,645 names). No tuning values are copied.
+
+## Zia-ullah-khan/gta6-car-spawn-maps
+
+Used in: data/community (zia-ullah-khan), data/traffic/. Taken from commit 6d9671b
+(https://github.com/Zia-ullah-khan/gta6-car-spawn-maps): area, vehicle-category and schedule names, the popcycle
+schedule weights and the traffic zone volumes.
+
+## Cuebert/gta6-save-editor
+
+Used in: data/save/sections.tsv and data/save/json_keys.tsv (three names). Taken from commit c3d0f2c
+(https://github.com/Cuebert/gta6-save-editor): the field names ScriptTimeOfDayCheckpoint, TimeOfDayCheckpointData and
+IsCheckPointSave, which its Xbox story editor reads at the same places in the save. Each one was checked against real
+saves. No code is used.
+
+## OnlyMoisties/gta6-native-db
+
+Used in: data/natives (onlymoisties), from commit 3a65ab7: natives.tsv (PS5 01.002.001). Published without a
+license.
+
+
+## psviethoa/gta6-text-lang
+
+Used in: data/community (gta6-text-lang), from commit 932ac7c: the 14,004 text label names it recovered for the
+game's text tables (the `label` column of en-US.tsv, each checked to hash to its string key). Names and hashes only;
+none of the game text. The dump itself is credited to CyberLeek. No license file.
+
+# Sources not used
+
+## OpenVI-CE-Team/GTA6-StringsDatabase
+
+Its licence reserves all rights, so since 6 December 2026 none of its names are published here on its authority. A
+name that is also in its list stays only when a clean source names it too (the game files, Save Garage, or an
+independent list above), and is credited to that source. The same goes for the lists derived from it: Vice Viewer VI's
+"Xbox file list (OpenVI-CE)" rows, ahmed605's list after 25 November 2026, openrage's vocabulary and script name
+tables, and Nenkai/RPFPackLib (whose names, as a result, are no longer used at all).
+
+# GPL-3.0 sources (data/community-gpl/ only)
+
+These names are kept in `data/community-gpl/`, which is GPL-3.0 (its own `LICENSE`), and not in the MIT index.
+
+## holdmysocks/SixNG
+
+Used in: data/community-gpl (sixng), from commit 67fc274: crates/sixng-core/src/names_exe.txt and
+crates/sixng-core/src/enum_values.txt. GNU General Public License v3.0.
+
+## Two-Play/openRAGE
+
+Used in: data/community-gpl (two-play-openrage), from commit 36395ab: crates/rage-formats/src/meta_names.txt.
+GNU General Public License v3.0.
+
+## tarekmania/gta6-namehash (confirmed layer)
+
+Used in: data/community-gpl (tarekmania-confirmed), from commit 2e707e6: confirmed.json, which it builds partly
+from SixNG (GPL-3.0). Its dictionary.json stays in the MIT index as before (see above).
+
+## NeonTideVI/neon-tide
+
+Used in: data/community-gpl (neon-tide), from commit ca22e28b: the vehicle preset ids in
+neon-save-editor/src/presets.rs and lowline_police from neon-save-editor/src/vehicles.rs (ids only, not display names
+or descriptions). GNU General Public License v3.0 or later. Neon Tide takes the preset ids from the SixStarMods vehicle
+list (https://sixstarmods.com/wiki/vehicles/), which reads them from the game files; credit to both.
+
+## viper-community/viper
+
+Used in: data/community-gpl (viper), from commit 4d25e17: the timecycle variable, modifier and XML root element
+names in .agents/skills/viper-modding/references/timecycle-variables.md (names only). GNU General Public License
+v3.0 or later.

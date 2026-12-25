@@ -9,7 +9,7 @@ using System.Collections.Generic;
 using System.Security.Cryptography;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
-[assembly:System.Reflection.AssemblyVersion("3.2.4.0")]
+[assembly:System.Reflection.AssemblyVersion("3.2.5.0")]
 
 sealed partial class Manager {
     static readonly string[,] Baseline = {

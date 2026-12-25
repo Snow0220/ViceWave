@@ -20,6 +20,6 @@ static inline bool hint_step(StartupHint *h,uint32_t now,bool ready,bool present
         if (h->stable<3000) return false;
         h->running=true;
     } else if (presented) h->shown+=dt;
-    if (h->shown>=7350) h->done=true;
-    return !h->done && h->shown<7000;
+    if (h->shown>=7000) h->done=true;
+    return !h->done;
 }

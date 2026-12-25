@@ -91,6 +91,7 @@ sealed partial class Manager {
   if(p.has && Existing(file(entry))!=known.hash &&
      Existing(file(entry))!="B19BEF0D5BA61B5907E24780BAB9C5DE1F7D594D91EA4A42A8232BB3FDFF08AC" &&
      Existing(file(entry))!="AB35746AE2F63A62A32769E7A9DD9512E20B928BA867AA776217826CF6233485" &&
+     Existing(file(entry))!="FC2FF52106FFF14575174E68641495D311E803752F35CAB8A0EDF287B98FD682" &&
      Existing(file(entry))!="BF4462E0009866BFAA6E9A5E66063C44C1C899B754F5DDB6E24748750CC9C3D4" &&
      Existing(file(entry))!="26ACA129C61FCF8672B4B86EC31AFAF9E1B573799678CB48FE92051F20F3D180" &&
      Existing(file(entry))!="DF255679B0935EFA77AD88DE1E66F1BBC86D09E6A4BD39CDAAC732E33A0D381A")throw new IOException("同名原生插件版本不同，已保留，请先核实来源。");
@@ -109,7 +110,7 @@ sealed partial class Manager {
   }
   p.legacy=legacy.Count>0;
   p.reset=reset||p.legacy||(!p.has&&exists("plugins/ViceWave/settings.ini"));
-  p.mode=p.legacy?"卸载旧版并全新安装":p.reset?"重置字幕":p.has?"检查与修复独立版":"全新安装 v3.2.4";
+  p.mode=p.legacy?"卸载旧版并全新安装":p.reset?"重置字幕":p.has?"检查与修复独立版":"全新安装 v3.2.5";
   if(!full)return p;
   foreach(var n in legacy){
    p.before[n]=Existing(file(n));p.changes.Add(new Asset("S|"+n+"|-|-|0|0"));

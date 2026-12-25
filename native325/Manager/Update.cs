@@ -20,7 +20,7 @@ sealed partial class Manager {
    string[] x=raw.Replace("\r","").TrimEnd('\n').Split('\n');
    Require(x.Length>=9&&x[0]=="ViceWave/Delta1","更新清单格式不正确");
    Require(Regex.IsMatch(x[1],@"\A3\.[0-9]{1,4}\.[0-9]{1,4}\z"),"仅支持正式版更新");
-   int cmp=new Version(x[1]).CompareTo(new Version(3,2,4));
+   int cmp=new Version(x[1]).CompareTo(new Version(3,2,5));
    if(cmp<=0)return null;
    var r=new Release{version=x[1],notes=String.Join("\n",x.Skip(8)),hash=x[2],size=long.Parse(x[3])};
    Require(r.notes.Length<=360&&r.size>0&&r.size<=Cap&&new[]{2,4,5}.All(i=>Regex.IsMatch(x[i],@"\A[A-F0-9]{64}\z"))&&x[7]=="notes","无效的发布信息");

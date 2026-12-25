@@ -28,7 +28,7 @@ static void display_config(Display *d){
     bool global=GetPrivateProfileIntW(L"Subtitles",L"Enabled",1,settings)&&
         GetPrivateProfileIntW(L"Overlay",L"Enabled",1,settings);
     d->song=global&&ch->enabled&&
-        (ch->opacity||(d->layout.spectrum.style&&d->layout.spectrum.opacity&&d->layout.spectrum.brightness));
+        (ch->opacity||((d->layout.spectrum.style>=1&&d->layout.spectrum.style<=3)&&d->layout.spectrum.opacity&&d->layout.spectrum.brightness));
     ch=d->layout.channels+DIALOGUE;
     d->ambient=global&&ch->enabled&&ch->opacity&&GetPrivateProfileIntW(L"Subtitles",L"Ambient",1,settings);
     d->voices=GetPrivateProfileIntW(L"Subtitles",L"DualVoices",1,settings)?2:1;
@@ -48,6 +48,18 @@ static void display_init(Display *d,const wchar_t *catalog_path){
     wcscat(settings,L"police.vspd");police_open(settings);wcscpy(settings+1+(sep-settings),L"settings.ini");
     wcscpy(d->settings,settings);
     display_config(d);
+}
+static bool police_radio_on(const Display *d){
+    return d->enabled && d->layout.radio_enabled && d->layout.radio_opacity && card_visible();
+}
+// The reader needs a live police packet even for radio-only captions.
+static bool police_packet_on(const Display *d){
+    return (d->police && card_visible()) || (police_radio_on(d) && dispatch.shown);
+}
+static DWORD police_style(const Layout *l){
+    const Channel *c=l->channels+DISPATCHES;
+    return ((l->radio_bg+1u)<<8) | (((c->enabled?c->opacity:0)+1u)<<16) |
+           (((l->radio_enabled?l->radio_opacity:0)+1u)<<23);
 }
 #include "editor_bridge.h"
 static void display_close(Display *d){
@@ -128,7 +140,7 @@ static void fill_song(Display *d,Library *lib,U id,U ms){
     }
 }
 static void publish(Display *d,HWND target,Library *lib,U id,U ms){
-    QtPacket *p=d->p;DWORD route=!target?0:edit.view.open?2:(id||bc.visible||probe.visible||(d->police&&card_visible())||d->show_hint)?1:0;
+    QtPacket *p=d->p;DWORD route=!target?0:edit.view.open?2:(id||bc.visible||probe.visible||police_packet_on(d)||d->show_hint)?1:0;
     bool changed=d->last_route!=route;
     if(changed)InterlockedExchange(&p->ack,0);
     InterlockedIncrement(&p->seq);
@@ -141,9 +153,10 @@ static void publish(Display *d,HWND target,Library *lib,U id,U ms){
     if(route==1&&id)fill_song(d,lib,id,ms);
     else {memset(p->present,0,sizeof p->present);d->last_track=0;memset(p->keys,0,sizeof p->keys);}
     bc_packet(p,&d->layout,route==1);
-    fill_card(p,&d->layout,route==1&&d->police&&card_visible());
-    calls_packet(p,route==1&&d->police&&card_visible()&&d->layout.radio_enabled&&d->layout.radio_opacity);
+    fill_card(p,&d->layout,route==1&&police_packet_on(d));
+    calls_packet(p,route==1&&police_radio_on(d));
     speech_packet(p,&d->layout,route==1);
+    p->bindings[3]|=police_style(&d->layout);
     if(route==2)editor_packet(p,target);
     InterlockedIncrement(&p->seq);
     if(changed&&d->wake)SetEvent(d->wake);
@@ -165,7 +178,7 @@ static void display_step(Display *d,Library *lib,U id,int ms,bool other,Clock c,
     if(w)GetWindowThreadProcessId(w,&owner);
     bool focus=w&&owner==GetCurrentProcessId()&&!IsIconic(w);
     Channel *cast=d->layout.channels+BROADCAST;
-    calls_begin(focus&&!edit.view.open&&d->police&&card_visible()&&d->layout.radio_enabled&&d->layout.radio_opacity);
+    calls_begin(focus&&!edit.view.open&&police_radio_on(d));
     bc_poll(base,lib?&lib->catalog:NULL,focus&&cast->enabled&&cast->opacity&&!edit.view.open?station:0,now,d->delay);
     calls_finish(now);
     if(d->ambient&&focus&&lib&&lib->catalog.view)
@@ -179,7 +192,7 @@ static void display_step(Display *d,Library *lib,U id,int ms,bool other,Clock c,
     if(!focus)edit.view.open=false;
     d->show_hint=hint_step(&d->hint,(DWORD)now,focus&&d->player_ready&&c.ms>=8000&&c.frames>=120,
         d->p&&d->p->ack==1&&d->p->hint&&(DWORD)now-(DWORD)d->p->heartbeat<250,edit.view.open);
-    bool show=(focus&&edit.view.open)||d->show_hint||song||bc.visible||probe.visible||(focus&&d->police&&card_visible());
+    bool show=(focus&&edit.view.open)||d->show_hint||song||bc.visible||probe.visible||(focus&&police_packet_on(d));
     bool preload=!show&&warm_eligible(d,focus,lib&&lib->catalog.view,c);
     if(!d->p&&(show||preload)&&d->attempts<=2&&now>=d->retry){
         d->preloaded=preload;

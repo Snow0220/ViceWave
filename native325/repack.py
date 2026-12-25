@@ -11,7 +11,7 @@ with (m/"Content.bin").open("rb") as src,(m/"Content.new").open("wb") as dst:
   src.seek(int(off))
   file=Path("overlay")/Path(name).name
   if name=="mods/ViceWave.dll":data=dll
-  elif name=="plugins/ViceWave/program.json":data=json.dumps(dict(version="3.2.4",game="1.0.2.1",format="native",sha256=digest(dll))).encode()
+  elif name=="plugins/ViceWave/program.json":data=json.dumps(dict(version="3.2.5",game="1.0.2.1",format="native",sha256=digest(dll))).encode()
   elif name=="plugins/ViceWave/Overlay68/"+file.name and file.is_file():data=file.read_bytes()
   else:
    size=0

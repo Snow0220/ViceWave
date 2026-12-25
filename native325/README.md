@@ -1,4 +1,4 @@
-# ViceWave 3.2.4 独立版源码
+# ViceWave 3.2.5 独立版源码
 
 Windows x64，游戏 1.0.2.1。核心使用 Zig 的 C 编译器，管理器使用 .NET Framework 4.8。以下命令在本目录执行。
 
@@ -9,7 +9,7 @@ zig cc -target x86_64-windows-gnu -mcpu=baseline -Wall -Wextra -Werror -std=c17 
 重建管理器需要从同版 Windows 完整包中解压原始 ViceWave.Manager.exe。Restore.ps1 会先校验官方文件哈希，再离线复制内嵌资源。完整包内含第三方运行库、字体和字幕数据。仓库不重复分发这些大型资源。
 
 ~~~powershell
-./Restore.ps1 -ManagerExe 'C:\ViceWave324\ViceWave.Manager.exe'
+./Restore.ps1 -ManagerExe 'C:\ViceWave325\ViceWave.Manager.exe'
 ./Build.ps1
 ~~~
 

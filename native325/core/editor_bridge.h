@@ -84,8 +84,7 @@ static void editor_packet(QtPacket *p,HWND target){
     p->ms=(e->panel_y<.5f?8u:0u)|(radio?4u:(DWORD)e->group);
     p->bindings[0]=l->binds[0];p->bindings[1]=l->binds[1];p->bindings[2]=e->binding;
     p->bindings[3]=(e->bind_error?1u:0u)|(l->subtitle_tw<<1)|(l->interface_tw<<2)|
-        ((l->dialogue_meters&31u)<<3)|((l->radio_bg+1)<<8)|
-        (((dc->enabled?dc->opacity:0)+1)<<16)|(((l->radio_enabled?l->radio_opacity:0)+1)<<23);
+        ((l->dialogue_meters&31u)<<3)|police_style(l);
     p->spectrum=l->spectrum;p->card_bg=l->card_bg;p->card_ink=dc->color;p->voice_ink=l->radio_color;
     p->radio_x=l->radio_x;p->radio_y=l->radio_y;p->voice_size=l->radio_size;
     DWORD cfg[]={dc->horizontal,dc->vertical,dc->size,dc->language,dc->opacity,0};
@@ -103,7 +102,7 @@ static void editor_packet(QtPacket *p,HWND target){
     }
     for(int i=0;i<4;i++){
         const Caption *line=edit.frozen.lines+(i?PREVIOUS+i-1:PROGRAM);
-        p->present[i]=e->tab==(i?4:3)&&line->alpha>0;
+        p->present[i]=e->tab==(i?4:3)&&ch.enabled&&line->alpha>0;
         memcpy(p->media[i*2],line->zh,MAX_TEXT);memcpy(p->media[i*2+1],line->original,MAX_TEXT);
     }
     DWORD frozen[]={1,3000,6000,4200,6000,0};memcpy(p->timing,frozen,sizeof frozen);
